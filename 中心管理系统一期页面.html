@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>创新创业中心管理系统 · 演示原型</title>
+<!-- 使用国内稳定CDN，加载Vue3 -->
+<script src="https://cdn.staticfile.org/vue/3.2.31/vue.global.min.js"></script>
+<style>
+/* ================= 基础样式 ================= */
+[v-cloak]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#2c3542;font-size:14px;line-height:1.6}
+ul,li{list-style:none}
+input,select,textarea,button{font-family:inherit;outline:none}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#cfd8e3;border-radius:3px}
+.muted{color:#8792a2}.small{font-size:12px}.text-green{color:#237a44}.text-orange{color:#a8621a}.text-red{color:#b03a2e}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border-radius:8px;border:1px solid #d8e0ea;background:#fff;color:#3c4a5b;font-size:13px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#b8c6d8;background:#f7f9fc}
+.btn-primary{background:#3b6ea5;border-color:#3b6ea5;color:#fff}.btn-primary:hover{background:#2f5a86;color:#fff}
+.btn-sm{height:28px;padding:0 10px;font-size:12px;border-radius:6px}
+.btn-block{width:100%}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;white-space:nowrap}
+.tag-blue{background:#e8f0fa;color:#2f5a86}.tag-green{background:#e6f5ec;color:#237a44}.tag-orange{background:#fdf0e2;color:#a8621a}.tag-red{background:#fdeceb;color:#b03a2e}.tag-gray{background:#eef1f5;color:#66727f}
+.card{background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:16px;margin-bottom:14px}
+.card-title{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:14px}
+.empty{padding:32px 12px;text-align:center;color:#9aa5b3;background:#fafbfd;border:1px dashed #e1e7ef;border-radius:8px}
+.field{margin-bottom:14px}.field label{display:block;font-size:13px;color:#5a6675;margin-bottom:6px}.req{color:#c0392b}
+.input,.select,.textarea{width:100%;padding:9px 11px;border:1px solid #d8e0ea;border-radius:8px;font-size:14px}
+.textarea{resize:vertical;min-height:80px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+/* 登录 */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#eef3f9}
+.login-card{background:#fff;border-radius:14px;padding:30px 26px;width:100%;max-width:390px;box-shadow:0 10px 34px rgba(47,90,134,.1)}
+.login-logo{width:52px;height:52px;border-radius:14px;background:#3b6ea5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px}
+.login-title{font-size:19px;font-weight:600;text-align:center}
+/* 布局 */
+.app-shell{min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:#fff;border-right:1px solid #e3e8ef;display:flex;flex-direction:column;z-index:60}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid #eef1f6}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:#3b6ea5;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.sidebar-user{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eef1f6}
+.sidebar-menu{flex:1;overflow-y:auto;padding:8px 0}
+.menu-item{display:flex;align-items:center;gap:10px;padding:10px 18px;cursor:pointer;color:#556172;border-left:3px solid transparent}
+.menu-item:hover{background:#f5f8fc}
+.menu-item.active{background:#eef4fb;color:#2f5a86;border-left-color:#3b6ea5;font-weight:600}
+.sidebar-footer{padding:12px 16px;border-top:1px solid #eef1f6}
+.main{margin-left:220px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:#fff;border-bottom:1px solid #e3e8ef;display:flex;align-items:center;gap:12px;padding:0 18px}
+.page-title{font-size:15px;font-weight:600;flex:1}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.role-switch select{height:30px;border:1px solid #d8e0ea;border-radius:8px;padding:0 6px}
+.content{padding:18px;flex:1}
+.avatar{width:36px;height:36px;border-radius:50%;background:#3b6ea5;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.avatar-sm{width:30px;height:30px;font-size:13px}.avatar-lg{width:72px;height:72px;font-size:28px;border-radius:20px}
+.overlay{position:fixed;inset:0;background:rgba(20,28,38,.38);z-index:55}
+.only-mobile{display:none}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.main{margin-left:0}.content{padding:12px}.only-mobile{display:inline-flex}}
+/* 组件 */
+.alert-box{background:#fff8ef;border:1px solid #f5dfc4;border-radius:10px;padding:14px;margin-bottom:14px}
+.alert-head{font-size:14px;font-weight:600;color:#a8621a;margin-bottom:8px}.alert-list li{font-size:13px;color:#8a6122;line-height:1.9}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr}}
+.todo-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f3f7}
+.todo-left{display:flex;gap:10px;flex:1;min-width:0}.todo-title{font-size:14px;color:#2c3542}.todo-meta{font-size:12px;color:#9aa5b3}
+.list-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #f0f3f7;cursor:pointer}
+.list-row-main{min-width:0;flex:1}.list-row-title{font-size:14px;display:flex;align-items:center;gap:8px}
+.list-row-meta{font-size:12px;color:#9aa5b3;margin-top:3px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}.dot-unread{background:#e08a2e}.dot-read{background:#cdd6e0}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{height:28px;padding:0 12px;border-radius:14px;border:1px solid #dde4ee;background:#fff;font-size:12px;cursor:pointer}
+.chip.active{background:#eef4fb;border-color:#a9c4e2;color:#2f5a86;font-weight:600}
+.summary-card{background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:16px;text-align:center}
+.summary-num{font-size:22px;font-weight:600;color:#2f5a86;margin-top:4px}
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(20,28,38,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:540px;max-height:88vh;display:flex;flex-direction:column}
+.modal-hd{padding:15px 18px;border-bottom:1px solid #eef1f6;font-size:15px;font-weight:600;display:flex;justify-content:space-between}
+.modal-bd{padding:18px;overflow-y:auto;flex:1}.modal-ft{padding:12px 18px;border-top:1px solid #eef1f6;display:flex;justify-content:flex-end;gap:10px}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(35,45,58,.9);color:#fff;padding:10px 18px;border-radius:8px;z-index:400;font-size:13px}
+.progress-track{height:8px;background:#eef1f5;border-radius:4px;overflow:hidden}.progress-fill{height:100%;background:#3b6ea5}
+</style>
+</head>
+<body>
+
+<div id="app" v-cloak>
+  <!-- ================= 登录页 ================= -->
+  <div class="login-wrap" v-if="!isLogged">
+    <div class="login-card">
+      <div class="login-logo">创</div>
+      <h1 class="login-title">创新创业中心管理系统</h1>
+      <p class="muted small" style="text-align:center;margin-bottom:20px">演示版 · 输入任意账号密码</p>
+      <div class="field"><label>账号</label><input class="input" v-model="loginForm.user" placeholder="admin"></div>
+      <div class="field"><label>密码</label><input class="input" type="password" v-model="loginForm.pwd" placeholder="123456"></div>
+      <button class="btn btn-primary btn-block" @click="doLogin">登 录</button>
+    </div>
+  </div>
+
+  <!-- ================= 主框架 ================= -->
+  <div class="app-shell" v-else>
+    <!-- 侧边栏 -->
+    <aside class="sidebar" :class="{open: sidebarOpen}">
+      <div class="sidebar-brand"><div class="logo-mark">创</div><div><b>创新创业中心</b></div></div>
+      <div class="sidebar-user">
+        <div class="avatar">{{ currentUser.name.charAt(0) }}</div>
+        <div><div style="font-weight:600">{{ currentUser.name }}</div><div class="small muted">{{ currentUser.role }}</div></div>
+      </div>
+      <nav class="sidebar-menu">
+        <div v-for="m in menus" :key="m.key" class="menu-item" :class="{active: view === m.key}" @click="navTo(m.key)">
+          {{ m.label }}
+        </div>
+      </nav>
+      <div class="sidebar-footer"><button class="btn btn-block" @click="logout">退出登录</button></div>
+    </aside>
+    <div class="overlay" v-if="sidebarOpen" @click="sidebarOpen=false"></div>
+
+    <!-- 右侧主内容 -->
+    <div class="main">
+      <header class="topbar">
+        <button class="btn only-mobile" @click="sidebarOpen=true">菜单</button>
+        <div class="page-title">{{ currentMenuLabel }}</div>
+        <div class="topbar-right">
+          <select class="select" style="width:110px" v-model="role" @change="onRoleChange">
+            <option v-for="r in roles" :value="r">{{ r }}</option>
+          </select>
+          <div class="avatar avatar-sm">{{ currentUser.name.charAt(0) }}</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. 首页看板 -->
+        <section v-if="view === 'home'">
+          <div class="alert-box" v-if="canManage">
+            <div class="alert-head">⚠️ 全局异常提醒</div>
+            <ul class="alert-list"><li>项目部本周缺勤率达 15%，请关注</li><li>“校园创客大赛”任务即将逾期</li></ul>
+          </div>
+          <div class="card">
+            <div class="card-title">📋 我今天要做的事</div>
+            <div class="todo-item" v-for="t in todos" :key="t.id">
+              <div class="todo-left">
+                <span class="tag" :class="t.tagClass">{{ t.type }}</span>
+                <div><div class="todo-title">{{ t.title }}</div><div class="todo-meta">截止：{{ t.time }}</div></div>
+              </div>
+              <button class="btn btn-sm btn-primary" @click="finishTodo(t.id)">{{ t.btnText }}</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 个人中心 -->
+        <section v-if="view === 'profile'">
+          <div class="card" style="text-align:center">
+            <div class="avatar avatar-lg" style="margin:0 auto 10px">{{ currentUser.name.charAt(0) }}</div>
+            <h2>{{ currentUser.name }}</h2>
+            <p class="muted small">{{ currentUser.role }} · {{ currentUser.dept }}</p>
+            <button class="btn btn-sm" style="margin-top:10px" @click="showToast('密码修改功能前端暂未开放')">修改密码</button>
+          </div>
+          <div class="card">
+            <div class="card-title">基本资料</div>
+            <div class="form-grid">
+              <div class="field"><label>姓名</label><input class="input" v-model="currentUser.name"></div>
+              <div class="field"><label>手机号</label><input class="input" value="13800138000"></div>
+            </div>
+            <button class="btn btn-primary" @click="showToast('资料已保存')">保存修改</button>
+          </div>
+        </section>
+
+        <!-- 3. 通知公告 -->
+        <section v-if="view === 'notice'">
+          <div class="card">
+            <div class="card-title">
+              <span>📢 通知公告</span>
+              <button class="btn btn-primary btn-sm" v-if="canManage" @click="showToast('发布通知弹窗（演示）')">+ 发布通知</button>
+            </div>
+            <div class="list-row" v-for="n in notices" :key="n.id" @click="readNotice(n)">
+              <div class="list-row-main">
+                <div class="list-row-title"><span class="dot" :class="n.read?'dot-read':'dot-unread'"></span>{{ n.title }}</div>
+                <div class="list-row-meta">{{ n.dept }} · {{ n.time }}</div>
+              </div>
+              <span class="tag" :class="n.read?'tag-gray':'tag-orange'">{{ n.read?'已读':'未读' }}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 人事档案 -->
+        <section v-if="view === 'hr'">
+          <div class="card">
+            <div class="card-title"><span>👥 人事档案</span><button class="btn btn-sm" @click="showToast('正在导出 Excel...')">导出人员表</button></div>
+            <div class="list-row" v-for="m in members" :key="m.id">
+              <div class="list-row-main">
+                <div class="list-row-title">{{ m.name }} <span class="tag tag-blue">{{ m.role }}</span></div>
+                <div class="list-row-meta">{{ m.dept }} · {{ m.phone }}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 考勤值班 -->
+        <section v-if="view === 'attend'">
+          <div class="card">
+            <div class="card-title">📅 近期值班表</div>
+            <div class="list-row" v-for="(a,i) in attends" :key="i">
+              <div class="list-row-main"><div class="list-row-title">{{ a.name }} - {{ a.date }}</div><div class="list-row-meta">{{ a.place }}</div></div>
+              <span class="tag" :class="a.status==='已签到'?'tag-green':'tag-orange'">{{ a.status }}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. 活动台账 -->
+        <section v-if="view === 'activity'">
+          <div class="card">
+            <div class="card-title"><span>📁 活动台账</span><button class="btn btn-primary btn-sm" v-if="canManage" @click="showToast('新建活动弹窗')">+ 新建活动</button></div>
+            <div class="list-row" v-for="a in activities" :key="a.id">
+              <div class="list-row-main"><div class="list-row-title">{{ a.name }}</div><div class="list-row-meta">{{ a.date }} · {{ a.dept }}</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. 任务跟进 -->
+        <section v-if="view === 'task'">
+          <div class="card">
+            <div class="card-title"><span>✅ 任务跟进</span><button class="btn btn-primary btn-sm" v-if="canManage" @click="showToast('下发任务弹窗')">+ 下发任务</button></div>
+            <div class="list-row" v-for="t in tasks" :key="t.id">
+              <div class="list-row-main">
+                <div class="list-row-title">{{ t.title }}</div>
+                <div class="list-row-meta">负责人：{{ t.owner }} · 截止：{{ t.due }}</div>
+              </div>
+              <span class="tag" :class="t.status==='已完成'?'tag-green':'tag-blue'">{{ t.status }}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. 财务登记 -->
+        <section v-if="view === 'finance'">
+          <div class="grid-3" style="margin-bottom:14px">
+            <div class="summary-card"><div class="small muted">总收入</div><div class="summary-num text-green">¥ 5,200</div></div>
+            <div class="summary-card"><div class="small muted">总支出</div><div class="summary-num text-red">¥ 1,800</div></div>
+            <div class="summary-card"><div class="small muted">结余</div><div class="summary-num">¥ 3,400</div></div>
+          </div>
+          <div class="card">
+            <div class="card-title">💰 收支明细</div>
+            <div class="list-row" v-for="(f,i) in finances" :key="i">
+              <div class="list-row-main"><div class="list-row-title">{{ f.desc }}</div><div class="list-row-meta">{{ f.date }} · 经办人：{{ f.owner }}</div></div>
+              <b :class="f.type==='收入'?'text-green':'text-red'">{{ f.type==='收入'?'+':'-' }}{{ f.amount }}</b>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. 数据总览 -->
+        <section v-if="view === 'stats'">
+          <div class="card">
+            <div class="card-title">📊 部门人数</div>
+            <div v-for="(v,k) in {办公室:12,宣传部:15,项目部:20,外联部:8}" :key="k" style="margin-bottom:10px">
+              <div class="small" style="display:flex;justify-content:space-between"><span>{{k}}</span><span>{{v}}人</span></div>
+              <div class="progress-track"><div class="progress-fill" :style="{width:(v/20*100)+'%'}"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. 权限后台 -->
+        <section v-if="view === 'admin'">
+          <div class="card">
+            <div class="card-title"><span>⚙️ 账号权限列表</span><button class="btn btn-sm btn-primary" @click="showToast('新增账号功能演示')">+ 新增</button></div>
+            <div class="list-row" v-for="m in members" :key="m.id">
+              <div class="list-row-main"><div class="list-row-title">{{ m.name }}</div><div class="list-row-meta">{{ m.dept }}</div></div>
+              <span class="tag tag-blue">{{ m.role }}</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 Toast -->
+  <div class="toast" v-if="toastMsg">{{ toastMsg }}</div>
+</div>
+
+<script>
+const { createApp, ref, reactive, computed, watch } = Vue;
+
+createApp({
+  setup() {
+    // --- 状态 ---
+    const isLogged = ref(false);
+    const sidebarOpen = ref(false);
+    const view = ref('home');
+    const loginForm = reactive({ user: 'admin', pwd: '123456' });
+    const toastMsg = ref('');
+    let toastTimer = null;
+
+    const showToast = (msg) => {
+      toastMsg.value = msg;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastMsg.value = '', 2000);
+    };
+
+    // --- 角色与数据 ---
+    const roles = ['指导老师', '主席', '副主席', '部门部长', '干事'];
+    const role = ref('指导老师');
+    
+    const currentUser = reactive({
+      name: '张老师', role: '指导老师', dept: '创新创业中心'
+    });
+
+    // 菜单配置
+    const allMenus = [
+      { key: 'home', label: '首页看板' },
+      { key: 'profile', label: '个人中心' },
+      { key: 'notice', label: '通知公告' },
+      { key: 'hr', label: '人事档案' },
+      { key: 'attend', label: '考勤值班' },
+      { key: 'activity', label: '活动台账' },
+      { key: 'task', label: '任务跟进' },
+      { key: 'finance', label: '财务登记' },
+      { key: 'stats', label: '数据总览' },
+      { key: 'admin', label: '权限后台' }
+    ];
+
+    // 根据角色计算可见菜单
+    const menus = computed(() => {
+      if (role.value === '指导老师') return allMenus;
+      if (role.value === '干事') {
+        return allMenus.filter(m => ['home','profile','notice','activity','task'].includes(m.key));
+      }
+      if (role.value === '部门部长') {
+        return allMenus.filter(m => !['admin','stats'].includes(m.key));
+      }
+      // 主席/副主席
+      return allMenus.filter(m => m.key !== 'admin');
+    });
+
+    const currentMenuLabel = computed(() => {
+      const menu = allMenus.find(m => m.key === view.value);
+      return menu ? menu.label : '首页';
+    });
+
+    const canManage = computed(() => role.value !== '干事');
+
+    // 角色切换逻辑
+    const onRoleChange = () => {
+      // 切换角色时改变假数据
+      if (role.value === '干事') {
+        currentUser.name = '孙萌'; currentUser.role = '干事'; currentUser.dept = '项目部';
+      } else if (role.value === '部门部长') {
+        currentUser.name = '张浩'; currentUser.role = '部长'; currentUser.dept = '宣传部';
+      } else if (role.value === '主席') {
+        currentUser.name = '王思远'; currentUser.role = '主席'; currentUser.dept = '主席团';
+      } else {
+        currentUser.name = '张老师'; currentUser.role = '指导老师'; currentUser.dept = '创新创业中心';
+      }
+      // 若当前页面在新角色下不可见，退回首页
+      if (!menus.value.find(m => m.key === view.value)) {
+        view.value = 'home';
+      }
+      showToast('已切换至：' + role.value);
+    };
+
+    // --- 业务逻辑 ---
+    const doLogin = () => {
+      if (!loginForm.user || !loginForm.pwd) return showToast('请输入账号和密码');
+      isLogged.value = true;
+    };
+
+    const logout = () => { isLogged.value = false; view.value = 'home'; };
+
+    const navTo = (key) => { view.value = key; sidebarOpen.value = false; };
+
+    // 假数据集合
+    const todos = ref([
+      { id: 1, type: '待确认', tagClass: 'tag-orange', title: '《创新创业讲座》通知未读', time: '今天 18:00', btnText: '标为已读', done: false },
+      { id: 2, type: '待签到', tagClass: 'tag-blue', title: '办公室值班签到', time: '今天 14:00', btnText: '去签到', done: false },
+      { id: 3, type: '待提交', tagClass: 'tag-red', title: '提交上周活动总结报告', time: '明天 10:00', btnText: '去提交', done: false }
+    ]);
+
+    const finishTodo = (id) => {
+      const t = todos.value.find(x => x.id === id);
+      if (t) {
+        t.done = true;
+        t.btnText = '已完成';
+        t.tagClass = 'tag-gray';
+        showToast('操作成功');
+      }
+    };
+
+    const notices = ref([
+      { id: 1, title: '关于开展秋季纳新工作的通知', dept: '主席团', time: '2023-10-15', read: false },
+      { id: 2, title: '财务报销规范培训会议', dept: '办公室', time: '2023-10-12', read: true }
+    ]);
+    const readNotice = (n) => { n.read = true; showToast('已标记为已读'); };
+
+    const members = ref([
+      { id: 1, name: '王思远', role: '主席', dept: '主席团', phone: '13800000001' },
+      { id: 2, name: '李雨桐', role: '副主席', dept: '主席团', phone: '13800000002' },
+      { id: 3, name: '张浩', role: '部长', dept: '宣传部', phone: '13800000003' },
+      { id: 4, name: '孙萌', role: '干事', dept: '项目部', phone: '13800000004' }
+    ]);
+
+    const attends = ref([
+      { name: '张浩', date: '周一 14:00-16:00', place: '大活 302', status: '已签到' },
+      { name: '孙萌', date: '周三 16:00-18:00', place: '大活 305', status: '待签到' }
+    ]);
+
+    const activities = ref([
+      { id: 1, name: '“互联网+”校内选拔赛', date: '2023-10-20', dept: '项目部' },
+      { id: 2, name: '秋季素质拓展团建', date: '2023-10-28', dept: '办公室' }
+    ]);
+
+    const tasks = ref([
+      { id: 1, title: '撰写大赛宣传推文', owner: '张浩', due: '10-25', status: '进行中' },
+      { id: 2, title: '借活动场地', owner: '孙萌', due: '10-22', status: '已完成' }
+    ]);
+
+    const finances = ref([
+      { date: '2023-10-10', desc: '购买活动横幅', type: '支出', amount: '¥ 120.00', owner: '张浩' },
+      { date: '2023-10-08', desc: '学院下拨活动经费', type: '收入', amount: '¥ 2000.00', owner: '李雨桐' }
+    ]);
+
+    return {
+      isLogged, sidebarOpen, view, loginForm, toastMsg, showToast,
+      roles, role, currentUser, menus, currentMenuLabel, canManage, onRoleChange,
+      doLogin, logout, navTo, todos, finishTodo,
+      notices, readNotice, members, attends, activities, tasks, finances
+    };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>

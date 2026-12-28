@@ -1,0 +1,1287 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>创新创业中心管理系统 · 前端演示原型</title>
+<script src="https://fastly.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+<style>
+/* ===== 全局样式（沿用原蓝白简约风格）===== */
+[v-cloak]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",Arial,sans-serif;background:#f4f6f9;color:#2c3542;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,li{margin:0;padding:0}
+ul,li{list-style:none}
+input,select,textarea,button{font-family:inherit}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:#cfd8e3;border-radius:3px}
+.muted{color:#8792a2}.small{font-size:12px}
+.text-green{color:#237a44}.text-orange{color:#a8621a}.text-red{color:#b03a2e}
+.btn-block{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;border:1px solid #d8e0ea;background:#fff;color:#3c4a5b;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.btn:hover{border-color:#b8c6d8;background:#f7f9fc}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:#3b6ea5;border-color:#3b6ea5;color:#fff}
+.btn-primary:hover{background:#2f5a86;border-color:#2f5a86;color:#fff}
+.btn-danger{color:#b03a2e;border-color:#e7c6c1}
+.btn-sm{height:28px;padding:0 10px;font-size:12px;border-radius:6px}
+.icon-btn{width:34px;height:34px;border-radius:8px;border:1px solid #e3e8ef;background:#fff;font-size:16px;line-height:1;cursor:pointer;color:#556172;display:inline-flex;align-items:center;justify-content:center}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;line-height:1;white-space:nowrap}
+.tag-blue{background:#e8f0fa;color:#2f5a86}.tag-green{background:#e6f5ec;color:#237a44}
+.tag-orange{background:#fdf0e2;color:#a8621a}.tag-red{background:#fdeceb;color:#b03a2e}.tag-gray{background:#eef1f5;color:#66727f}
+.card{background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:16px;margin-bottom:14px}
+.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;color:#2c3542;margin-bottom:14px}
+.card-title>span:first-child{display:flex;align-items:center;gap:6px}
+.empty{padding:32px 12px;text-align:center;color:#9aa5b3;font-size:13px;background:#fafbfd;border:1px dashed #e1e7ef;border-radius:8px}
+.field{margin-bottom:14px}.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;color:#5a6675;margin-bottom:6px}
+.field .req{color:#c0392b;margin-left:2px}
+.input,.select,.textarea{width:100%;padding:9px 11px;border:1px solid #d8e0ea;border-radius:8px;font-size:14px;background:#fff;color:#2c3542;outline:none;transition:border-color .15s,box-shadow .15s}
+.select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8792a2 50%),linear-gradient(135deg,#8792a2 50%,transparent 50%);background-position:calc(100% - 15px) 16px,calc(100% - 10px) 16px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px}
+.textarea{resize:vertical;min-height:90px;line-height:1.7}
+.input:focus,.select:focus,.textarea:focus{border-color:#3b6ea5;box-shadow:0 0 0 3px rgba(59,110,165,.1)}
+.select-sm{height:28px;padding:0 24px 0 8px;font-size:12px;border-radius:6px;background-position:calc(100% - 13px) 13px,calc(100% - 8px) 13px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+/* 登录页（已精简） */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#eef3f9 0%,#f7f9fc 60%,#f4f6f9 100%)}
+.login-card{background:#fff;border-radius:14px;border:1px solid #e3e8ef;padding:30px 26px;width:100%;max-width:390px;box-shadow:0 10px 34px rgba(47,90,134,.10)}
+.login-logo{width:52px;height:52px;border-radius:14px;background:#3b6ea5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;margin:0 auto 16px}
+.login-title{font-size:19px;font-weight:600;text-align:center;color:#2c3542}
+.login-sub{font-size:12px;color:#8792a2;text-align:center;margin:6px 0 22px}
+/* 主框架 */
+.app-shell{min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:#fff;border-right:1px solid #e3e8ef;display:flex;flex-direction:column;z-index:60}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:16px 16px;border-bottom:1px solid #eef1f6}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:#3b6ea5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex:none}
+.brand-name{font-size:14px;font-weight:600;color:#2f5a86;line-height:1.3}
+.brand-sub{font-size:11px;color:#9aa5b3;line-height:1.3}
+.sidebar-user{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eef1f6}
+.su-name{font-size:13px;font-weight:600;color:#2c3542;line-height:1.3}
+.su-role{font-size:11px;color:#8792a2;line-height:1.4}
+.sidebar-menu{flex:1;overflow-y:auto;padding:8px 0}
+.menu-item{display:flex;align-items:center;gap:10px;padding:10px 18px;cursor:pointer;color:#556172;font-size:14px;border-left:3px solid transparent;transition:background .15s}
+.menu-item:hover{background:#f5f8fc}
+.menu-item.active{background:#eef4fb;color:#2f5a86;border-left-color:#3b6ea5;font-weight:600}
+.menu-icon{font-size:15px;width:20px;text-align:center;flex:none}
+.sidebar-footer{padding:12px 16px;border-top:1px solid #eef1f6}
+.main{margin-left:220px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:50;height:56px;background:#fff;border-bottom:1px solid #e3e8ef;display:flex;align-items:center;gap:12px;padding:0 18px}
+.page-title{font-size:15px;font-weight:600;color:#2c3542;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar-right{display:flex;align-items:center;gap:10px;flex:none}
+.role-switch{display:flex;align-items:center;gap:6px}
+.role-switch-label{font-size:12px;color:#8792a2}
+.role-switch select{height:30px;border:1px solid #d8e0ea;border-radius:8px;background:#fff;font-size:13px;color:#3c4a5b;padding:0 6px;outline:none;max-width:130px}
+.content{padding:18px;flex:1}
+.avatar{width:36px;height:36px;border-radius:50%;background:#3b6ea5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:none}
+.avatar-sm{width:30px;height:30px;font-size:13px}
+.avatar-lg{width:72px;height:72px;font-size:28px;border-radius:20px}
+.overlay{position:fixed;inset:0;background:rgba(20,28,38,.38);z-index:55}
+.only-mobile{display:none}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:transform .22s ease;width:245px}
+  .sidebar.open{transform:none;box-shadow:2px 0 18px rgba(0,0,0,.14)}
+  .main{margin-left:0}.content{padding:12px}.topbar{padding:0 12px;height:52px}
+  .only-mobile{display:inline-flex}.page-title{font-size:14px}
+}
+.alert-box{background:#fff8ef;border:1px solid #f5dfc4;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.alert-head{font-size:14px;font-weight:600;color:#a8621a;margin-bottom:8px}
+.alert-list li{font-size:13px;color:#8a6122;line-height:1.9;padding-left:14px;position:relative}
+.alert-list li::before{content:"·";position:absolute;left:4px;font-weight:700}
+.alert-list li.alert-ok{color:#237a44}.alert-list li.alert-ok::before{content:"✓"}
+.todo-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #f0f3f7}
+.todo-item:last-child{border-bottom:none;padding-bottom:0}
+.todo-left{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1}
+.todo-left .tag{flex:none;margin-top:2px}
+.todo-body{min-width:0;flex:1}
+.todo-title{font-size:14px;color:#2c3542;line-height:1.5;word-break:break-all}
+.todo-meta{font-size:12px;color:#9aa5b3;margin-top:2px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px}
+@media(max-width:900px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.stat-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:#5a6675}
+.stat-row b{color:#2c3542;font-weight:600}
+.big-num{font-size:30px;font-weight:600;color:#2f5a86;line-height:1.2;margin-bottom:8px}
+.progress-line{margin-top:12px}
+.progress-track{height:8px;background:#eef1f5;border-radius:4px;overflow:hidden;margin-bottom:6px}
+.progress-fill{height:100%;background:#3b6ea5;border-radius:4px;transition:width .3s}
+.mini-list{margin-top:10px}
+.mini-item{font-size:13px;color:#5a6675;line-height:1.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs{display:flex;gap:6px;border-bottom:1px solid #eef1f6;margin-bottom:14px;overflow-x:auto}
+.tab{padding:8px 14px;font-size:13px;color:#6b7785;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.active{color:#2f5a86;border-bottom-color:#3b6ea5;font-weight:600}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #f0f3f7;cursor:pointer}
+.list-row:last-child{border-bottom:none}
+.list-row:hover .list-row-title{color:#2f5a86}
+.list-row-main{min-width:0;flex:1}
+.list-row-title{font-size:14px;color:#2c3542;line-height:1.5;display:flex;align-items:center;gap:8px;word-break:break-all}
+.list-row-meta{font-size:12px;color:#9aa5b3;margin-top:3px}
+.dot{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block}
+.dot-unread{background:#e08a2e}.dot-read{background:#cdd6e0}
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.chip{height:28px;padding:0 12px;border-radius:14px;border:1px solid #dde4ee;background:#fff;font-size:12px;color:#5a6675;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#b8c6d8}
+.chip.active{background:#eef4fb;border-color:#a9c4e2;color:#2f5a86;font-weight:600}
+.task-item{display:flex;gap:14px;justify-content:space-between;padding:14px 0;border-bottom:1px solid #f0f3f7}
+.task-item:last-child{border-bottom:none}
+.task-main{min-width:0;flex:1}
+.task-title{font-size:14px;font-weight:600;color:#2c3542;line-height:1.5}
+.task-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#8792a2;margin-top:5px}
+.task-content{font-size:13px;color:#6b7785;margin-top:6px;line-height:1.7}
+.task-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+@media(max-width:600px){.task-item{flex-direction:column;gap:8px}.task-side{flex-direction:row;align-items:center;justify-content:space-between;width:100%}}
+.member-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #eef1f6;border-radius:9px;cursor:pointer;transition:.15s;background:#fff}
+.member-card:hover{border-color:#c9d8ea;background:#fafcff}
+.member-info{min-width:0;flex:1}
+.member-name{font-size:14px;font-weight:600;color:#2c3542}
+.member-meta{font-size:12px;color:#8792a2;margin-top:2px}
+.act-card{border:1px solid #eef1f6;border-radius:9px;padding:14px;cursor:pointer;transition:.15s;background:#fff}
+.act-card:hover{border-color:#c9d8ea;background:#fafcff}
+.act-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.act-name{font-size:14px;font-weight:600;color:#2c3542;line-height:1.5}
+.act-meta{font-size:12px;color:#8792a2;margin-top:4px}
+.act-summary{font-size:13px;color:#6b7785;margin-top:8px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.thumb-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.thumb{width:52px;height:40px;border-radius:6px;background:#eef3f9;color:#9ab0c8;display:flex;align-items:center;justify-content:center;font-size:11px;border:1px dashed #d6e2ef}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bar-row:last-child{margin-bottom:0}
+.bar-label{width:88px;font-size:13px;color:#5a6675;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;height:10px;background:#eef1f5;border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;background:#3b6ea5;border-radius:5px;transition:width .4s}
+.bar-fill.green{background:#4b9e6d}.bar-fill.orange{background:#d99843}
+.bar-value{width:52px;text-align:right;font-size:13px;color:#2c3542;flex:none}
+.summary-card{background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:16px;text-align:center}
+.summary-label{font-size:12px;color:#8792a2}
+.summary-num{font-size:22px;font-weight:600;color:#2f5a86;margin-top:4px;line-height:1.3}
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(20,28,38,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:540px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(20,28,38,.22)}
+.modal-sm{max-width:400px}
+.modal-hd{padding:15px 18px;border-bottom:1px solid #eef1f6;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.modal-close{border:none;background:none;font-size:20px;line-height:1;color:#9aa5b3;cursor:pointer;padding:0 4px}
+.modal-bd{padding:18px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.modal-ft{padding:12px 18px;border-top:1px solid #eef1f6;display:flex;justify-content:flex-end;gap:10px;flex:none}
+@media(max-width:600px){.modal-mask{align-items:flex-end;padding:0}.modal{max-width:none;border-radius:14px 14px 0 0;max-height:92vh}.modal-ft{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+.detail-text{white-space:pre-wrap;font-size:14px;line-height:1.9;color:#3c4a5b}
+.detail-meta{font-size:12px;color:#9aa5b3;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #eef1f6}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(35,45,58,.9);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;z-index:400;pointer-events:none;max-width:78vw;text-align:center;animation:toastIn .18s ease}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+
+/* ===== 新增模块样式：AI 精灵 / 私信邮箱 / PU学分 / 备忘录 ===== */
+/* AI 悬浮精灵 */
+.ai-sprite{position:fixed;right:22px;bottom:26px;width:54px;height:54px;border-radius:50%;background:#3b6ea5;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(59,110,165,.35);z-index:150;transition:transform .15s}
+.ai-sprite:hover{transform:scale(1.08)}
+.ai-panel{position:fixed;right:22px;bottom:90px;width:min(360px,88vw);height:440px;background:#fff;border:1px solid #e3e8ef;border-radius:14px;box-shadow:0 18px 50px rgba(20,28,38,.22);z-index:150;display:flex;flex-direction:column;overflow:hidden}
+.ai-panel-hd{padding:13px 16px;border-bottom:1px solid #eef1f6;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.ai-panel-bd{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:80%;padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.7;white-space:pre-wrap}
+.ai-msg.user{align-self:flex-end;background:#3b6ea5;color:#fff;border-bottom-right-radius:2px}
+.ai-msg.bot{align-self:flex-start;background:#f1f5fa;color:#2c3542;border-bottom-left-radius:2px}
+.ai-panel-ft{padding:10px 12px;border-top:1px solid #eef1f6;display:flex;gap:8px}
+.ai-panel-ft .input{flex:1}
+/* 私信/邮件会话 */
+.msg-list{display:flex;flex-direction:column;gap:10px}
+.msg-bubble{max-width:75%;padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.7}
+.msg-bubble.me{align-self:flex-end;background:#3b6ea5;color:#fff;border-bottom-right-radius:2px}
+.msg-bubble.other{align-self:flex-start;background:#f1f5fa;border-bottom-left-radius:2px}
+.msg-time{font-size:11px;color:#9aa5b3;margin-top:3px}
+.msg-box{display:flex;gap:8px;margin-top:12px}
+.mail-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f3f7;cursor:pointer}
+.mail-item:last-child{border-bottom:none}
+.mail-ico{width:36px;height:36px;border-radius:8px;background:#eef4fb;color:#2f5a86;display:flex;align-items:center;justify-content:center;flex:none;font-size:16px}
+.mail-main{min-width:0;flex:1}
+.mail-subject{font-size:14px;color:#2c3542;display:flex;gap:8px;align-items:center}
+.mail-meta{font-size:12px;color:#9aa5b3;margin-top:3px}
+.mail-body{font-size:13px;color:#6b7785;margin-top:6px;line-height:1.7}
+/* 备忘录卡片 */
+.memo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.memo-card{border:1px solid #eef1f6;border-radius:10px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.memo-title{font-size:14px;font-weight:600;color:#2c3542}
+.memo-content{font-size:13px;color:#6b7785;line-height:1.7;white-space:pre-wrap}
+.memo-time{font-size:12px;color:#9aa5b3}
+.memo-actions{display:flex;gap:8px;justify-content:flex-end}
+</style>
+</head>
+<body>
+<div id="app" v-cloak>
+
+  <!-- ============ 登录页（已删除演示账号提示）============ -->
+  <div class="login-wrap" v-if="!state.loggedIn">
+    <div class="login-card">
+      <div class="login-logo">创</div>
+      <h1 class="login-title">创新创业中心管理系统</h1>
+      <p class="login-sub">前端演示原型 · 数据均为假数据</p>
+      <div class="field">
+        <label>账号</label>
+        <input class="input" v-model="loginForm.account" placeholder="请输入账号" @keyup.enter="doLogin">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input class="input" type="password" v-model="loginForm.password" placeholder="请输入密码" @keyup.enter="doLogin">
+      </div>
+      <button class="btn btn-primary btn-block" style="height:38px;margin-top:6px" @click="doLogin">登 录</button>
+    </div>
+  </div>
+
+  <div class="app-shell" v-else>
+    <!-- 侧边栏 -->
+    <aside class="sidebar" :class="{open: state.sidebarOpen}">
+      <div class="sidebar-brand">
+        <div class="logo-mark">创</div>
+        <div><div class="brand-name">创新创业中心</div><div class="brand-sub">管理系统 · 演示版</div></div>
+      </div>
+      <div class="sidebar-user">
+        <div class="avatar">{{ currentUser.name.charAt(0) }}</div>
+        <div style="min-width:0">
+          <div class="su-name">{{ currentUser.name }}</div>
+          <div class="su-role">{{ roleLabel(currentUser.role) }} · {{ currentUser.dept }}</div>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <div v-for="m in visibleMenus" :key="m.key" class="menu-item" :class="{active: state.view === m.key}" @click="go(m.key)">
+          <span class="menu-icon">{{ m.icon }}</span><span>{{ m.label }}</span>
+        </div>
+      </nav>
+      <div class="sidebar-footer"><button class="btn btn-sm btn-block" @click="logout">退出登录</button></div>
+    </aside>
+    <div class="overlay" v-if="state.sidebarOpen" @click="state.sidebarOpen = false"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" @click="state.sidebarOpen = true">☰</button>
+        <div class="page-title">{{ currentMenuLabel }}</div>
+        <div class="topbar-right">
+          <label class="role-switch">
+            <span class="role-switch-label">角色</span>
+            <select v-model="state.role" @change="onRoleChange">
+              <option v-for="(label, key) in ROLE_LABEL" :key="key" :value="key">{{ label }}</option>
+            </select>
+          </label>
+          <div class="avatar avatar-sm">{{ currentUser.name.charAt(0) }}</div>
+        </div>
+      </header>
+      <main class="content">
+
+        <!-- ===== 首页看板（原有，保留）===== -->
+        <section v-if="state.view === 'dashboard'">
+          <div class="alert-box" v-if="canStats">
+            <div class="alert-head">⚠️ 全局异常提醒</div>
+            <ul class="alert-list">
+              <li v-for="(a, i) in alerts" :key="i">{{ a }}</li>
+              <li v-if="!alerts.length" class="alert-ok">暂无异常，各部门运转正常 👍</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>📋 我今天要做的事</span><span class="muted small">{{ todayLabel }} · 共 {{ myTodos.length }} 项</span></div>
+            <div v-if="!myTodos.length" class="empty">今天没有待办啦，安心做项目 🎉</div>
+            <div v-for="t in myTodos" :key="t.key" class="todo-item">
+              <div class="todo-left">
+                <span class="tag" :class="t.tagClass">{{ t.typeLabel }}</span>
+                <div class="todo-body">
+                  <div class="todo-title">{{ t.title }}</div>
+                  <div class="todo-meta">截止：{{ t.deadline }}</div>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-primary" @click="handleTodo(t)">{{ t.actionText }}</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card" style="margin-bottom:0">
+              <div class="card-title"><span>🕒 我的考勤概况</span></div>
+              <div class="stat-row"><span>应值班</span><b>{{ myAttend.total }} 次</b></div>
+              <div class="stat-row"><span>已出勤</span><b class="text-green">{{ myAttend.present }} 次</b></div>
+              <div class="stat-row"><span>请假</span><b class="text-orange">{{ myAttend.leave }} 次</b></div>
+              <div class="stat-row"><span>缺勤</span><b class="text-red">{{ myAttend.absent }} 次</b></div>
+              <div class="progress-line"><div class="progress-track"><div class="progress-fill" :style="{width: myAttend.rate + '%'}"></div></div><span class="small muted">出勤率 {{ myAttend.rate }}%</span></div>
+            </div>
+            <div class="card" style="margin-bottom:0">
+              <div class="card-title"><span>📁 我参与的活动</span></div>
+              <div class="big-num">{{ myActivities.length }} <span class="small muted">场</span></div>
+              <div class="mini-list"><div v-for="a in myActivities.slice(0, 3)" :key="a.id" class="mini-item">· {{ a.name }}</div><div v-if="!myActivities.length" class="muted small">还没有参与记录</div></div>
+            </div>
+            <div class="card" style="margin-bottom:0">
+              <div class="card-title"><span>✅ 我的任务进度</span></div>
+              <div class="big-num">{{ myTaskStat.done }}<span class="small muted"> / {{ myTaskStat.total }}</span></div>
+              <div class="progress-line"><div class="progress-track"><div class="progress-fill" :style="{width: myTaskStat.rate + '%'}"></div></div><span class="small muted">完成率 {{ myTaskStat.rate }}%</span></div>
+              <div class="mini-list"><div v-for="t in myOpenTasks" :key="t.id" class="mini-item">· {{ t.title }}（{{ t.status }}）</div><div v-if="!myOpenTasks.length" class="muted small">暂无进行中的任务</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 个人中心（原有，保留）===== -->
+        <section v-if="state.view === 'profile'">
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0">
+              <div class="avatar avatar-lg">{{ currentUser.name.charAt(0) }}</div>
+              <div class="profile-name" style="font-size:16px;font-weight:600;margin-top:10px">{{ currentUser.name }}</div>
+              <div class="muted small">{{ roleLabel(currentUser.role) }} · {{ currentUser.dept }}</div>
+              <div class="profile-tags" style="margin-top:8px"><span class="tag tag-blue">{{ currentUser.grade || '—' }}</span> <span class="tag tag-gray">{{ currentUser.major || '—' }}</span></div>
+              <button class="btn btn-block" style="margin-top:16px" @click="openPwd">修改密码</button>
+            </div>
+            <div class="card" style="margin-bottom:0">
+              <div class="card-title"><span>基本资料</span><button class="btn btn-primary btn-sm" @click="saveProfile">保存修改</button></div>
+              <div class="form-grid">
+                <div class="field"><label>昵称<span class="req">*</span></label><input class="input" v-model="profileForm.name"></div>
+                <div class="field"><label>班级 / 年级</label><input class="input" v-model="profileForm.grade"></div>
+                <div class="field"><label>部门</label><select class="select" v-model="profileForm.dept"><option v-for="d in allDepts" :key="d" :value="d">{{ d }}</option></select></div>
+                <div class="field"><label>职位</label><input class="input" v-model="profileForm.position"></div>
+                <div class="field"><label>手机号<span class="req">*</span></label><input class="input" v-model="profileForm.phone"></div>
+                <div class="field"><label>专业</label><input class="input" v-model="profileForm.major"></div>
+                <div class="field" style="grid-column:1/-1"><label>任职信息（入职时间）</label><input class="input" v-model="profileForm.joinDate"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <div class="card-title"><span>我的记录</span></div>
+            <div class="tabs">
+              <div class="tab" :class="{active: profileTab === 'att'}" @click="profileTab = 'att'">考勤历史</div>
+              <div class="tab" :class="{active: profileTab === 'act'}" @click="profileTab = 'act'">参与活动</div>
+              <div class="tab" :class="{active: profileTab === 'task'}" @click="profileTab = 'task'">完成任务</div>
+            </div>
+            <div v-if="profileTab === 'att'">
+              <div v-if="!myDuties.length" class="empty">暂无考勤记录</div>
+              <div v-for="d in myDuties" :key="d.id" class="list-row" style="cursor:default">
+                <div class="list-row-main"><div class="list-row-title">{{ d.date }} {{ d.time }}</div><div class="list-row-meta">{{ d.place }}</div></div>
+                <span class="tag" :class="statusTagClass(d.status)">{{ d.status }}</span>
+              </div>
+            </div>
+            <div v-if="profileTab === 'act'">
+              <div v-if="!myActivities.length" class="empty">暂无参与活动的记录</div>
+              <div v-for="a in myActivities" :key="a.id" class="list-row" style="cursor:default">
+                <div class="list-row-main"><div class="list-row-title">{{ a.name }}</div><div class="list-row-meta">{{ a.date }} · {{ a.dept }}</div></div>
+                <span class="tag tag-blue">已参与</span>
+              </div>
+            </div>
+            <div v-if="profileTab === 'task'">
+              <div v-if="!myDoneTasks.length" class="empty">还没有已完成的任务</div>
+              <div v-for="t in myDoneTasks" :key="t.id" class="list-row" style="cursor:default">
+                <div class="list-row-main"><div class="list-row-title">{{ t.title }}</div><div class="list-row-meta">{{ t.dept }} · 截止 {{ t.due }}</div></div>
+                <span class="tag tag-green">已完成</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 通知公告（原有，保留）===== -->
+        <section v-if="state.view === 'notice'">
+          <div class="card">
+            <div class="card-title"><span>📢 通知公告</span><button v-if="canManageNotice" class="btn btn-primary btn-sm" @click="openNoticeForm">+ 发布通知</button></div>
+            <div v-if="!sortedNotices.length" class="empty">还没有通知公告，等等看吧～</div>
+            <div v-for="n in sortedNotices" :key="n.id" class="list-row" @click="openNotice(n)">
+              <div class="list-row-main">
+                <div class="list-row-title"><span class="dot" :class="n.readBy.includes(state.currentUserId) ? 'dot-read' : 'dot-unread'"></span>{{ n.title }}</div>
+                <div class="list-row-meta">{{ n.dept }} · {{ n.author }} · {{ n.time }}</div>
+              </div>
+              <span class="tag" :class="n.readBy.includes(state.currentUserId) ? 'tag-gray' : 'tag-orange'">{{ n.readBy.includes(state.currentUserId) ? '已读' : '未读' }}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 人事档案（原有，保留）===== -->
+        <section v-if="state.view === 'hr'">
+          <div class="card">
+            <div class="card-title"><span>👥 人事档案</span><div style="display:flex;gap:8px"><button v-if="canManageHR" class="btn btn-sm" @click="openHRForm">+ 新增成员</button><button v-if="canManageHR" class="btn btn-sm" @click="mockAction('已生成人员表，正在下载...')">导出人员表</button></div></div>
+            <div class="filter-bar">
+              <button class="chip" :class="{active: hrFilter === '全部'}" @click="hrFilter = '全部'">全部部门</button>
+              <button v-for="d in allDepts" :key="d" class="chip" :class="{active: hrFilter === d}" @click="hrFilter = d">{{ d }}</button>
+            </div>
+            <div v-if="!filteredMembers.length" class="empty">该部门暂无成员</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
+              <div class="member-card" v-for="m in filteredMembers" :key="m.id" @click="openMember(m)">
+                <div class="avatar">{{ m.name.charAt(0) }}</div>
+                <div class="member-info"><div class="member-name">{{ m.name }}</div><div class="member-meta">{{ m.dept }} · {{ roleLabel(m.role) }}</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 考勤值班（原有，保留）===== -->
+        <section v-if="state.view === 'attendance'">
+          <div class="card">
+            <div class="card-title"><span>🕒 近期值班表</span><span class="muted small">本月出勤率：92%</span></div>
+            <div class="list-row" v-for="d in pagedDuties" :key="d.id" style="cursor:default">
+              <div class="list-row-main"><div class="list-row-title">{{ d.date }} {{ d.time }}</div><div class="list-row-meta">{{ d.place }} · 值班人：{{ d.memberName }}</div></div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <span class="tag" :class="statusTagClass(d.status)">{{ d.status }}</span>
+                <button v-if="d.memberId === state.currentUserId && d.status === '待签到'" class="btn btn-sm btn-primary" @click="updateDuty(d, '已出勤')">签到</button>
+                <button v-if="d.memberId === state.currentUserId && d.status === '待签到'" class="btn btn-sm" @click="updateDuty(d, '已请假')">请假</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 活动台账（原有，保留）===== -->
+        <section v-if="state.view === 'activity'">
+          <div class="card">
+            <div class="card-title"><span>📁 活动台账</span><button v-if="canManageActivity" class="btn btn-primary btn-sm" @click="openActivityForm">+ 新建活动记录</button></div>
+            <div class="filter-bar">
+              <button class="chip" :class="{active: actFilter === '全部'}" @click="actFilter = '全部'">全部</button>
+              <button v-for="d in allDepts" :key="d" class="chip" :class="{active: actFilter === d}" @click="actFilter = d">{{ d }}</button>
+            </div>
+            <div v-if="!filteredActivities.length" class="empty">暂无活动记录</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+              <div class="act-card" v-for="a in filteredActivities" :key="a.id" @click="openActivity(a)">
+                <div class="act-head"><div class="act-name">{{ a.name }}</div><span class="tag tag-blue">{{ a.dept }}</span></div>
+                <div class="act-meta">🕒 {{ a.date }}</div>
+                <div class="act-summary">{{ a.summary || '暂无总结' }}</div>
+                <div class="thumb-row"><div class="thumb">照片1</div><div class="thumb">照片2</div><div class="thumb">附件</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 任务跟进（原有，保留）===== -->
+        <section v-if="state.view === 'task'">
+          <div class="card">
+            <div class="card-title"><span>✅ 任务跟进</span><button v-if="canManageTask" class="btn btn-primary btn-sm" @click="openTaskForm">+ 下发任务</button></div>
+            <div class="filter-bar">
+              <button class="chip" :class="{active: taskFilter === '全部'}" @click="taskFilter = '全部'">全部任务</button>
+              <button class="chip" :class="{active: taskFilter === '未开始'}" @click="taskFilter = '未开始'">未开始</button>
+              <button class="chip" :class="{active: taskFilter === '进行中'}" @click="taskFilter = '进行中'">进行中</button>
+              <button class="chip" :class="{active: taskFilter === '已完成'}" @click="taskFilter = '已完成'">已完成</button>
+            </div>
+            <div v-if="!filteredTasks.length" class="empty">当前没有此类任务</div>
+            <div class="task-item" v-for="t in filteredTasks" :key="t.id">
+              <div class="task-main">
+                <div class="task-title">{{ t.title }}</div>
+                <div class="task-meta"><span>👤 负责人：{{ t.ownerName }}</span><span>🏢 {{ t.dept }}</span><span>⏰ 截止：{{ t.due }}</span></div>
+                <div class="task-content">{{ t.content }}</div>
+              </div>
+              <div class="task-side">
+                <span class="tag" :class="statusTagClass(t.status)">{{ t.status }}</span>
+                <button v-if="t.ownerId === state.currentUserId && t.status !== '已完成'" class="btn btn-sm" @click="updateTaskStatus(t)">{{ t.status === '未开始' ? '开始执行' : '标记完成' }}</button>
+                <button v-if="canManageTask && t.status !== '已完成'" class="btn btn-sm btn-danger" @click="mockAction('已发送催办提醒')">催办</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 财务登记（原有，保留）===== -->
+        <section v-if="state.view === 'finance'">
+          <div class="grid-3" style="margin-bottom:14px">
+            <div class="summary-card"><div class="summary-label">总收入</div><div class="summary-num text-green">¥ {{ financeStats.income }}</div></div>
+            <div class="summary-card"><div class="summary-label">总支出</div><div class="summary-num text-red">¥ {{ financeStats.expense }}</div></div>
+            <div class="summary-card"><div class="summary-label">账户结余</div><div class="summary-num">¥ {{ financeStats.balance }}</div></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>💰 收支明细</span><button v-if="canManageFinance" class="btn btn-primary btn-sm" @click="openFinanceForm">+ 登记账单</button></div>
+            <div class="list-row" v-for="f in finances" :key="f.id" style="cursor:default">
+              <div class="list-row-main">
+                <div class="list-row-title"><span class="tag" :class="f.type === '收入' ? 'tag-green' : (f.type === '支出' ? 'tag-red' : 'tag-orange')">{{ f.type }}</span>{{ f.purpose }}</div>
+                <div class="list-row-meta">{{ f.date }} · 经办人：{{ f.handler }}</div>
+              </div>
+              <div style="text-align:right">
+                <div :class="f.type === '收入' ? 'text-green' : 'text-red'" style="font-weight:600;font-size:15px">{{ f.type === '收入' ? '+' : '-' }} {{ f.amount }}</div>
+                <div class="small muted">{{ f.note }}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 数据总览（原有，保留）===== -->
+        <section v-if="state.view === 'stats'">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">🏢 各部门人数分布</div>
+              <div class="bar-row" v-for="(count, dept) in statsDeptCount" :key="dept">
+                <div class="bar-label">{{ dept }}</div>
+                <div class="bar-track"><div class="bar-fill" :style="{width: (count / 20 * 100) + '%'}"></div></div>
+                <div class="bar-value">{{ count }}人</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">📈 任务整体完成率</div>
+              <div class="bar-row"><div class="bar-label">已完成</div><div class="bar-track"><div class="bar-fill green" :style="{width: taskCompletionRate + '%'}"></div></div><div class="bar-value">{{ taskCompletionRate }}%</div></div>
+              <div class="bar-row"><div class="bar-label">进行中/未开始</div><div class="bar-track"><div class="bar-fill orange" :style="{width: (100 - taskCompletionRate) + '%'}"></div></div><div class="bar-value">{{ 100 - taskCompletionRate }}%</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 权限后台（原有，保留）===== -->
+        <section v-if="state.view === 'permission'">
+          <div class="card">
+            <div class="card-title"><span>⚙️ 账号与权限管理</span><button class="btn btn-primary btn-sm" @click="mockAction('演示环境暂不支持新建账号')">+ 新增账号</button></div>
+            <div class="list-row" v-for="m in members" :key="m.id" style="cursor:default">
+              <div class="list-row-main"><div class="list-row-title">{{ m.name }} <span class="muted small">({{ m.id }})</span></div><div class="list-row-meta">{{ m.dept }} · 状态：正常</div></div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <select class="select select-sm" style="width:110px" v-model="m.role" @change="mockAction('已修改该成员角色')"><option v-for="(label, key) in ROLE_LABEL" :key="key" :value="key">{{ label }}</option></select>
+                <button class="btn btn-sm btn-danger" @click="mockAction('已禁用该账号')">禁用</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 新增：AI 智能助手（菜单视图）===== -->
+        <section v-if="state.view === 'aiassist'">
+          <div class="card">
+            <div class="card-title"><span>🤖 AI 智能助手</span><span class="muted small">演示对话 · 不接入真实大模型</span></div>
+            <div class="ai-panel-bd" style="height:340px;border:1px solid #eef1f6;border-radius:10px">
+              <div v-if="!aiMessages.length" class="empty">你好，我是中心智能助手，有问题可以直接在下方提问～</div>
+              <div v-for="(msg, i) in aiMessages" :key="i" class="ai-msg" :class="msg.role === 'user' ? 'user' : 'bot'">{{ msg.text }}</div>
+            </div>
+            <div class="ai-panel-ft">
+              <input class="input" v-model="aiInput" placeholder="输入你的问题..." @keyup.enter="sendAi">
+              <button class="btn btn-primary" @click="sendAi">发送</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 新增：通讯录 & 私信 & 内部邮箱 ===== -->
+        <section v-if="state.view === 'mailmsg'">
+          <div class="tabs">
+            <div class="tab" :class="{active: msgTab === 'contact'}" @click="msgTab = 'contact'">📇 通讯录</div>
+            <div class="tab" :class="{active: msgTab === 'im'}" @click="msgTab = 'im'">💬 私信</div>
+            <div class="tab" :class="{active: msgTab === 'mail'}" @click="msgTab = 'mail'">📮 内部邮箱</div>
+          </div>
+
+          <!-- 通讯录 -->
+          <div v-if="msgTab === 'contact'">
+            <div class="card">
+              <div class="filter-bar">
+                <button class="chip" :class="{active: contactFilter === '全部'}" @click="contactFilter = '全部'">全部部门</button>
+                <button v-for="d in allDepts" :key="d" class="chip" :class="{active: contactFilter === d}" @click="contactFilter = d">{{ d }}</button>
+              </div>
+              <div v-if="!contactMembers.length" class="empty">该部门暂无成员</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
+                <div class="member-card" v-for="m in contactMembers" :key="m.id" @click="openChat(m)">
+                  <div class="avatar">{{ m.name.charAt(0) }}</div>
+                  <div class="member-info">
+                    <div class="member-name">{{ m.name }}</div>
+                    <div class="member-meta">{{ m.dept }} · {{ roleLabel(m.role) }}<span v-if="m.grade"> · {{ m.grade }}</span></div>
+                  </div>
+                  <button class="btn btn-sm" @click.stop="openChat(m)">私信</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 私信会话 -->
+          <div v-if="msgTab === 'im'">
+            <div class="card" v-if="!activeChat">
+              <div class="empty">从通讯录选择一位成员开始私信 💬</div>
+            </div>
+            <div class="card" v-else>
+              <div class="card-title"><span>💬 与 {{ activeChat.name }} 的对话</span><button class="btn btn-sm" @click="activeChat = null">返回</button></div>
+              <div class="msg-list" style="min-height:220px">
+                <div v-for="(c, i) in chatMessages(activeChat.id)" :key="i">
+                  <div class="msg-bubble" :class="c.from === state.currentUserId ? 'me' : 'other'">{{ c.text }}</div>
+                  <div class="msg-time" :style="{textAlign: c.from === state.currentUserId ? 'right' : 'left'}">{{ c.time }}</div>
+                </div>
+              </div>
+              <div class="msg-box">
+                <input class="input" v-model="imInput" :disabled="!canSendIm" :placeholder="canSendIm ? '输入私信内容...' : '等待对方回复中...'" @keyup.enter="sendIm">
+                <button class="btn btn-primary" :disabled="!canSendIm" @click="sendIm">发送</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 内部邮箱 -->
+          <div v-if="msgTab === 'mail'">
+            <div class="filter-bar">
+              <button class="chip" :class="{active: mailTab === 'inbox'}" @click="mailTab = 'inbox'">收件箱（{{ inboxMails.length }}）</button>
+              <button class="chip" :class="{active: mailTab === 'sent'}" @click="mailTab = 'sent'">已发送（{{ sentMails.length }}）</button>
+              <button class="btn btn-sm btn-primary" @click="openMailForm">+ 写邮件</button>
+            </div>
+            <div class="card">
+              <div v-if="(mailTab === 'inbox' ? inboxMails : sentMails).length === 0" class="empty">暂无邮件</div>
+              <div class="mail-item" v-for="m in (mailTab === 'inbox' ? inboxMails : sentMails)" :key="m.id" @click="openMail(m)">
+                <div class="mail-ico">✉️</div>
+                <div class="mail-main">
+                  <div class="mail-subject"><span class="tag" :class="m.type === '通知' ? 'tag-blue' : 'tag-gray'">{{ m.type }}</span>{{ m.subject }}</div>
+                  <div class="mail-meta">{{ mailTab === 'inbox' ? '发件人：' + m.fromName : '收件人：' + m.toName }} · {{ m.time }}</div>
+                  <div class="mail-body">{{ m.body }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 新增：PU 口袋学分记录 ===== -->
+        <section v-if="state.view === 'pucredit'">
+          <div class="card">
+            <div class="card-title">
+              <span>🎓 PU 口袋校园学分记录</span>
+              <button v-if="canEditPu" class="btn btn-primary btn-sm" @click="openPuForm">+ 登记学分</button>
+            </div>
+            <div class="filter-bar">
+              <button class="chip" :class="{active: puFilter === '全部'}" @click="puFilter = '全部'">全部状态</button>
+              <button class="chip" :class="{active: puFilter === '已通过'}" @click="puFilter = '已通过'">已通过</button>
+              <button class="chip" :class="{active: puFilter === '待审核'}" @click="puFilter = '待审核'">待审核</button>
+              <button class="chip" :class="{active: puFilter === '未通过'}" @click="puFilter = '未通过'">未通过</button>
+            </div>
+            <div v-if="!filteredPu.length" class="empty">暂无学分记录</div>
+            <div class="list-row" v-for="p in filteredPu" :key="p.id" style="cursor:default">
+              <div class="list-row-main">
+                <div class="list-row-title">{{ p.name }} <span class="tag tag-blue">{{ p.category }}</span></div>
+                <div class="list-row-meta">{{ p.date }} · 记录人：{{ p.ownerName }}</div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <b class="text-green">{{ p.credit }} 学分</b>
+                <span class="tag" :class="puTagClass(p.status)">{{ p.status }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 新增：个人备忘录 ===== -->
+        <section v-if="state.view === 'memo'">
+          <div class="card">
+            <div class="card-title"><span>📝 个人备忘录</span><button class="btn btn-primary btn-sm" @click="openMemoForm()">+ 新建备忘录</button></div>
+            <div v-if="!myMemos.length" class="empty">还没有备忘录，记点待办吧～</div>
+            <div class="memo-grid">
+              <div class="memo-card" v-for="m in myMemos" :key="m.id">
+                <div class="memo-title">{{ m.title }}</div>
+                <div class="memo-content">{{ m.content }}</div>
+                <div class="memo-time">📅 {{ m.time }}</div>
+                <div class="memo-actions">
+                  <button class="btn btn-sm" @click="openMemoForm(m)">编辑</button>
+                  <button class="btn btn-sm btn-danger" @click="deleteMemo(m)">删除</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+    </div>
+
+    <!-- ===== 新增：右下角 AI 悬浮精灵 ===== -->
+    <div class="ai-sprite" v-if="state.loggedIn" @click="toggleAiPanel" title="AI 智能助手">🤖</div>
+    <div class="ai-panel" v-if="state.loggedIn && aiPanelOpen">
+      <div class="ai-panel-hd"><span>🤖 智能助手</span><button class="modal-close" @click="aiPanelOpen = false">×</button></div>
+      <div class="ai-panel-bd">
+        <div v-if="!aiMessages.length" class="empty">你好，我是中心智能助手，有问题可以直接提问～</div>
+        <div v-for="(msg, i) in aiMessages" :key="i" class="ai-msg" :class="msg.role === 'user' ? 'user' : 'bot'">{{ msg.text }}</div>
+      </div>
+      <div class="ai-panel-ft">
+        <input class="input" v-model="aiInput" placeholder="输入你的问题..." @keyup.enter="sendAi">
+        <button class="btn btn-primary" @click="sendAi">发送</button>
+      </div>
+    </div>
+
+    <!-- ===== 通用详情弹窗（通知/成员/活动）===== -->
+    <div class="modal-mask" v-if="modal.show" @click.self="closeModal">
+      <div class="modal">
+        <div class="modal-hd"><span>{{ modal.title }}</span><button class="modal-close" @click="closeModal">×</button></div>
+        <div class="modal-bd">
+          <div v-if="modal.type === 'noticeDetail'">
+            <div class="detail-meta"><div>发布部门：{{ modal.data.dept }}</div><div>发布时间：{{ modal.data.time }}</div><div>发布人：{{ modal.data.author }}</div></div>
+            <div class="detail-text">{{ modal.data.content || '这里是通知的正文内容（演示数据）...' }}</div>
+          </div>
+          <div v-if="modal.type === 'memberDetail'">
+            <div class="stat-row"><span>姓名</span><b>{{ modal.data.name }}</b></div>
+            <div class="stat-row"><span>部门</span><b>{{ modal.data.dept }}</b></div>
+            <div class="stat-row"><span>职位</span><b>{{ roleLabel(modal.data.role) }}</b></div>
+            <div class="stat-row"><span>班级</span><b>{{ modal.data.grade || '—' }}</b></div>
+            <div class="stat-row"><span>手机号</span><b>{{ modal.data.phone || '—' }}</b></div>
+            <div class="stat-row"><span>入职时间</span><b>{{ modal.data.joinDate || '—' }}</b></div>
+          </div>
+          <div v-if="modal.type === 'activityDetail'">
+            <div class="detail-meta"><div>活动时间：{{ modal.data.date }}</div><div>主办部门：{{ modal.data.dept }}</div><div>参与人员：{{ modal.data.joiners || '全体成员' }}</div></div>
+            <div class="detail-text">{{ modal.data.summary || '暂无活动总结。' }}</div>
+          </div>
+          <div v-if="modal.type === 'mailDetail'">
+            <div class="detail-meta"><div>发件人：{{ modal.data.fromName }}</div><div>收件人：{{ modal.data.toName }}</div><div>时间：{{ modal.data.time }}</div></div>
+            <div class="detail-text">{{ modal.data.body }}</div>
+          </div>
+        </div>
+        <div class="modal-ft" v-if="modal.type === 'noticeDetail' && !modal.data.readBy.includes(state.currentUserId)">
+          <button class="btn btn-primary" @click="markNoticeRead(modal.data)">标记为已读</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 通用表单弹窗（通知/成员/活动/任务/账单/密码/PU/备忘录）===== -->
+    <div class="modal-mask" v-if="formModal.show" @click.self="formModal.show = false">
+      <div class="modal">
+        <div class="modal-hd"><span>{{ formModal.title }}</span><button class="modal-close" @click="formModal.show = false">×</button></div>
+        <div class="modal-bd">
+          <div class="field"><label>{{ formModal.label1 }}<span class="req">*</span></label><input class="input" v-model="formModal.data.field1" :placeholder="'请输入' + formModal.label1"></div>
+          <div class="field" v-if="formModal.type !== 'finance' && formModal.type !== 'pwd' && formModal.type !== 'memo' && formModal.type !== 'pu'">
+            <label>{{ formModal.label2 }}</label>
+            <select class="select" v-model="formModal.data.field2"><option value="全部">全部部门 / 不限</option><option v-for="d in allDepts" :key="d" :value="d">{{ d }}</option></select>
+          </div>
+          <div class="field" v-if="formModal.type === 'finance'"><label>类型</label><select class="select" v-model="formModal.data.field2"><option value="收入">收入</option><option value="支出">支出</option><option value="报销">报销</option></select></div>
+          <div class="field" v-if="formModal.type === 'finance'"><label>金额（元）<span class="req">*</span></label><input class="input" type="number" v-model="formModal.data.field3" placeholder="请输入金额"></div>
+          <div class="field" v-if="formModal.type === 'pu'"><label>活动类型</label><select class="select" v-model="formModal.data.field2"><option>学科竞赛</option><option>文体活动</option><option>技能培训</option><option>社会实践</option></select></div>
+          <div class="field" v-if="formModal.type === 'pu'"><label>PU 学分<span class="req">*</span></label><input class="input" type="number" v-model="formModal.data.field3" placeholder="请输入学分"></div>
+          <div class="field"><label>{{ formModal.type === 'pwd' ? '新密码' : '内容 / 描述 / 总结' }}</label><textarea class="textarea" v-model="formModal.data.content" :placeholder="formModal.type === 'pwd' ? '请输入新密码' : '请输入详细内容...'"></textarea></div>
+        </div>
+        <div class="modal-ft"><button class="btn" @click="formModal.show = false">取消</button><button class="btn btn-primary" @click="submitForm">确认提交</button></div>
+      </div>
+    </div>
+
+    <!-- ===== 写邮件弹窗 ===== -->
+    <div class="modal-mask" v-if="mailForm.show" @click.self="mailForm.show = false">
+      <div class="modal">
+        <div class="modal-hd"><span>📮 写邮件</span><button class="modal-close" @click="mailForm.show = false">×</button></div>
+        <div class="modal-bd">
+          <div class="field"><label>收件人<span class="req">*</span></label>
+            <select class="select" v-model="mailForm.toId"><option value="">请选择成员</option><option v-for="m in contactMembers" :key="m.id" :value="m.id">{{ m.name }}（{{ m.dept }}）</option></select>
+          </div>
+          <div class="field"><label>主题<span class="req">*</span></label><input class="input" v-model="mailForm.subject" placeholder="请输入邮件主题"></div>
+          <div class="field"><label>类型</label><select class="select" v-model="mailForm.type"><option value="通知">通知</option><option value="事务">事务</option><option value="其他">其他</option></select></div>
+          <div class="field"><label>正文</label><textarea class="textarea" v-model="mailForm.body" placeholder="请输入邮件正文..."></textarea></div>
+        </div>
+        <div class="modal-ft"><button class="btn" @click="mailForm.show = false">取消</button><button class="btn btn-primary" @click="sendMail">发送</button></div>
+      </div>
+    </div>
+
+    <!-- 轻提示 -->
+    <div class="toast" v-if="toast.show">{{ toast.msg }}</div>
+  </div>
+
+<script>
+const { createApp, ref, reactive, computed, watch } = Vue;
+
+// ====== 角色标签（新增 deputy 副部长）======
+const ROLE_LABEL = { teacher:'指导老师', chair:'主席', vice:'副主席', minister:'部长', deputy:'副部长', league:'团支书', member:'干事' };
+const ALL_DEPTS = ['主席团','运营部','财务部','人资部','品宣部','信息化部','市场部','兴趣小组'];
+
+// ====== 真实成员数据（演示假数据，人数已按名单补齐）======
+const DATA_MEMBERS = [
+  { id:'admin', name:'毛永刚', dept:'创新创业学院', role:'teacher', phone:'13800000000', grade:'院长 · 指导老师', joinDate:'2020-09-01' },
+  // 主席团：1 主席 + 2 副主席
+  { id:'chair1', name:'杨梦琳', dept:'主席团', role:'chair', phone:'13800000001', grade:'2022级', joinDate:'2022-09-10' },
+  { id:'zhangxinyu', name:'张馨予', dept:'兴趣小组', role:'vice', phone:'13800000002', grade:'424人资2班', joinDate:'2022-09-10' },
+  { id:'vice2', name:'副主席（待补充）', dept:'主席团', role:'vice', phone:'13800000003', grade:'2022级', joinDate:'2022-09-10' },
+
+  // 运营部 14 人
+  { id:'daiyuxi', name:'戴钰熙', dept:'运营部', role:'minister', phone:'13800000011', grade:'425思政1班', joinDate:'2023-09-01' },
+  { id:'wangruyun', name:'王茹芸', dept:'运营部', role:'member', phone:'13800000012', grade:'426音乐学三班', joinDate:'2023-09-01' },
+  { id:'zengwei', name:'曾炜', dept:'运营部', role:'member', phone:'13800000013', grade:'425数应1班', joinDate:'2023-09-01' },
+  { id:'xieting', name:'谢婷', dept:'运营部', role:'member', phone:'13800000014', grade:'426旅教1班', joinDate:'2023-09-01' },
+  { id:'luocaixuan', name:'罗彩轩', dept:'运营部', role:'member', phone:'13800000015', grade:'425环境工程1班', joinDate:'2023-09-01' },
+  { id:'zhangqiqi', name:'张琪琦', dept:'运营部', role:'member', phone:'13800000016', grade:'425儿童康复2班', joinDate:'2023-09-01' },
+  { id:'zhuyuxuan', name:'朱雨璇', dept:'运营部', role:'member', phone:'13800000017', grade:'424财务管理1班', joinDate:'2023-09-01' },
+  { id:'luyanan', name:'陆娅楠', dept:'运营部', role:'member', phone:'13800000018', grade:'426大数据1班', joinDate:'2023-09-01' },
+  { id:'wanfeiyang', name:'万飞扬', dept:'运营部', role:'member', phone:'13800000019', grade:'425软件工程1班', joinDate:'2023-09-01' },
+  { id:'zhusiyi', name:'朱思怡', dept:'运营部', role:'member', phone:'13800000020', grade:'424科学教育1班', joinDate:'2023-09-01' },
+  { id:'huzimeng', name:'胡梓萌', dept:'运营部', role:'member', phone:'13800000021', grade:'424软件工程3班', joinDate:'2023-09-01' },
+  { id:'liuyanwen', name:'刘艳雯', dept:'运营部', role:'member', phone:'13800000022', grade:'424科学教育1班', joinDate:'2023-09-01' },
+  { id:'yun1', name:'运营部成员A', dept:'运营部', role:'member', phone:'13800000023', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yun2', name:'运营部成员B', dept:'运营部', role:'member', phone:'13800000024', grade:'演示班级', joinDate:'2023-09-01' },
+
+  // 财务部 15 人
+  { id:'chenyamei', name:'陈亚梅', dept:'财务部', role:'minister', phone:'13800000031', grade:'424财务管理1班', joinDate:'2023-09-01' },
+  { id:'caiyuechao', name:'蔡月超', dept:'财务部', role:'deputy', phone:'13800000032', grade:'424财务管理2班', joinDate:'2023-09-01' },
+  { id:'wangwen', name:'王文', dept:'财务部', role:'member', phone:'13800000033', grade:'425人工智能4班', joinDate:'2023-09-01' },
+  { id:'xiaowenli', name:'肖雯丽', dept:'财务部', role:'member', phone:'13800000034', grade:'426旅教1班', joinDate:'2023-09-01' },
+  { id:'fanxinyuan', name:'范欣媛', dept:'财务部', role:'member', phone:'13800000035', grade:'426思政班', joinDate:'2023-09-01' },
+  { id:'suimingyue', name:'眭明悦', dept:'财务部', role:'member', phone:'13800000036', grade:'426新能源4班', joinDate:'2023-09-01' },
+  { id:'zhangqilong', name:'张其龙', dept:'财务部', role:'member', phone:'13800000037', grade:'425光电5班', joinDate:'2023-09-01' },
+  { id:'yangzhengzheng', name:'杨正正', dept:'财务部', role:'member', phone:'13800000038', grade:'425财管中英2班', joinDate:'2023-09-01' },
+  { id:'xuhanwen', name:'徐涵文', dept:'财务部', role:'member', phone:'13800000039', grade:'426环境设计', joinDate:'2023-09-01' },
+  { id:'xuezhengcai', name:'薛正财', dept:'财务部', role:'member', phone:'13800000040', grade:'425人工智能2班', joinDate:'2023-09-01' },
+  { id:'liujiayuan', name:'刘佳媛', dept:'财务部', role:'member', phone:'13800000041', grade:'424财务管理2班', joinDate:'2023-09-01' },
+  { id:'huangjiamin', name:'黄家旻', dept:'财务部', role:'member', phone:'13800000042', grade:'424软工2班', joinDate:'2023-09-01' },
+  { id:'xuyafang', name:'许雅芳', dept:'财务部', role:'member', phone:'13800000043', grade:'425财管2班', joinDate:'2023-09-01' },
+  { id:'fin1', name:'财务部成员C', dept:'财务部', role:'member', phone:'13800000044', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'fin2', name:'财务部成员D', dept:'财务部', role:'member', phone:'13800000045', grade:'演示班级', joinDate:'2023-09-01' },
+
+  // 人资部 17 人
+  { id:'liushutong', name:'刘姝彤', dept:'人资部', role:'minister', phone:'13800000051', grade:'425思政1班', joinDate:'2023-09-01' },
+  { id:'lisiyu', name:'李思雨', dept:'人资部', role:'member', phone:'13800000052', grade:'425人资1班', joinDate:'2023-09-01' },
+  { id:'lingdehui', name:'凌德辉', dept:'人资部', role:'member', phone:'13800000053', grade:'425数应1班', joinDate:'2023-09-01' },
+  { id:'zhengjiahui', name:'郑佳慧', dept:'人资部', role:'member', phone:'13800000054', grade:'425数应1班', joinDate:'2023-09-01' },
+  { id:'wangyuru', name:'王玉茹', dept:'人资部', role:'member', phone:'13800000055', grade:'426人资1班', joinDate:'2023-09-01' },
+  { id:'xiaojingyu', name:'肖静雨', dept:'人资部', role:'member', phone:'13800000056', grade:'426人资1班', joinDate:'2023-09-01' },
+  { id:'yangrui', name:'杨瑞', dept:'人资部', role:'member', phone:'13800000057', grade:'425思政1班', joinDate:'2023-09-01' },
+  { id:'yangsian', name:'杨思安', dept:'人资部', role:'member', phone:'13800000058', grade:'425思政1班', joinDate:'2023-09-01' },
+  { id:'jiangyifei', name:'江忆菲', dept:'人资部', role:'member', phone:'13800000059', grade:'425财管1班', joinDate:'2023-09-01' },
+  { id:'huziyi', name:'胡子怡', dept:'人资部', role:'member', phone:'13800000060', grade:'426思政班', joinDate:'2023-09-01' },
+  { id:'xiongmeiyan', name:'熊美燕', dept:'人资部', role:'member', phone:'13800000061', grade:'425人工智能2班', joinDate:'2023-09-01' },
+  { id:'xiejuan', name:'谢娟', dept:'人资部', role:'member', phone:'13800000062', grade:'425人工智能2班', joinDate:'2023-09-01' },
+  { id:'hr1', name:'人资部成员E', dept:'人资部', role:'member', phone:'13800000063', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hr2', name:'人资部成员F', dept:'人资部', role:'member', phone:'13800000064', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hr3', name:'人资部成员G', dept:'人资部', role:'member', phone:'13800000065', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hr4', name:'人资部成员H', dept:'人资部', role:'member', phone:'13800000066', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hr5', name:'人资部成员I', dept:'人资部', role:'member', phone:'13800000067', grade:'演示班级', joinDate:'2023-09-01' },
+
+  // 品宣部 16 人
+  { id:'lihuiyao', name:'李慧瑶', dept:'品宣部', role:'minister', phone:'13800000071', grade:'424环境工程2班', joinDate:'2023-09-01' },
+  { id:'liangqiyuan', name:'梁琪媛', dept:'品宣部', role:'deputy', phone:'13800000072', grade:'424视觉传达设计二班', joinDate:'2023-09-01' },
+  { id:'chensiyu', name:'陈思语', dept:'品宣部', role:'member', phone:'13800000073', grade:'425网媒三班', joinDate:'2023-09-01' },
+  { id:'heyuweng', name:'何雨雯', dept:'品宣部', role:'member', phone:'13800000074', grade:'425网媒4班', joinDate:'2023-09-01' },
+  { id:'luchunyan', name:'陆春艳', dept:'品宣部', role:'member', phone:'13800000075', grade:'426环境工程1班', joinDate:'2023-09-01' },
+  { id:'zhanding', name:'詹定', dept:'品宣部', role:'member', phone:'13800000076', grade:'425大数据中英一班', joinDate:'2023-09-01' },
+  { id:'zhangmeiting', name:'张美婷', dept:'品宣部', role:'member', phone:'13800000077', grade:'425汉语言文学4班', joinDate:'2023-09-01' },
+  { id:'yujinghui', name:'余景徽', dept:'品宣部', role:'member', phone:'13800000078', grade:'426汉语言文学三班', joinDate:'2023-09-01' },
+  { id:'wangshiyu', name:'王诗语', dept:'品宣部', role:'member', phone:'13800000079', grade:'426环境设计', joinDate:'2023-09-01' },
+  { id:'zhangtingting', name:'张婷婷', dept:'品宣部', role:'member', phone:'13800000080', grade:'425数应1班', joinDate:'2023-09-01' },
+  { id:'lingxueling', name:'零雪灵', dept:'品宣部', role:'member', phone:'13800000081', grade:'426环境工程1班', joinDate:'2023-09-01' },
+  { id:'pr1', name:'品宣部成员J', dept:'品宣部', role:'member', phone:'13800000082', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pr2', name:'品宣部成员K', dept:'品宣部', role:'member', phone:'13800000083', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pr3', name:'品宣部成员L', dept:'品宣部', role:'member', phone:'13800000084', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pr4', name:'品宣部成员M', dept:'品宣部', role:'member', phone:'13800000085', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pr5', name:'品宣部成员N', dept:'品宣部', role:'member', phone:'13800000086', grade:'演示班级', joinDate:'2023-09-01' },
+
+  // 信息化部 10 人
+  { id:'wangjunyu', name:'王俊宇', dept:'信息化部', role:'minister', phone:'13800000091', grade:'425软工1班', joinDate:'2023-09-01' },
+  { id:'xiexiqian', name:'谢西茜', dept:'信息化部', role:'member', phone:'13800000092', grade:'426旅教1班', joinDate:'2023-09-01' },
+  { id:'wuyuting', name:'邬宇婷', dept:'信息化部', role:'member', phone:'13800000093', grade:'426财务管理2班', joinDate:'2023-09-01' },
+  { id:'jiangwenhao', name:'江文昊', dept:'信息化部', role:'member', phone:'13800000094', grade:'426人工智能2班', joinDate:'2023-09-01' },
+  { id:'qin Xinting', name:'覃馨婷', dept:'信息化部', role:'member', phone:'13800000095', grade:'426人工智能3班', joinDate:'2023-09-01' },
+  { id:'yulongfu', name:'于龙富', dept:'信息化部', role:'member', phone:'13800000096', grade:'426光电3班', joinDate:'2023-09-01' },
+  { id:'zhouxinyi', name:'周欣怡', dept:'信息化部', role:'member', phone:'13800000097', grade:'425软件工程1班', joinDate:'2023-09-01' },
+  { id:'yanghong', name:'杨洪', dept:'信息化部', role:'member', phone:'13800000098', grade:'426软件工程2班', joinDate:'2023-09-01' },
+  { id:'yangtianrui', name:'杨天睿', dept:'信息化部', role:'member', phone:'13800000099', grade:'425大数据1班', joinDate:'2023-09-01' },
+  { id:'zhanghuimin', name:'张慧敏', dept:'信息化部', role:'member', phone:'13800000100', grade:'425大数据1班', joinDate:'2023-09-01' },
+
+  // 市场部 12 人
+  { id:'niejiajun', name:'聂嘉俊', dept:'市场部', role:'minister', phone:'13800000101', grade:'424人资1班', joinDate:'2023-09-01' },
+  { id:'lijiangsheng', name:'李江胜', dept:'市场部', role:'member', phone:'13800000102', grade:'426人工智能2班', joinDate:'2023-09-01' },
+  { id:'lijinxuan', name:'李锦轩', dept:'市场部', role:'member', phone:'13800000103', grade:'426资源环境2班', joinDate:'2023-09-01' },
+  { id:'modongmei', name:'莫冬梅', dept:'市场部', role:'member', phone:'13800000104', grade:'425学前1班', joinDate:'2023-09-01' },
+  { id:'ruanlina', name:'阮丽娜', dept:'市场部', role:'member', phone:'13800000105', grade:'426财务管理2班', joinDate:'2023-09-01' },
+  { id:'dengwenxuan', name:'邓文轩', dept:'市场部', role:'member', phone:'13800000106', grade:'426大数据2班', joinDate:'2023-09-01' },
+  { id:'pengpiao', name:'彭飘', dept:'市场部', role:'member', phone:'13800000107', grade:'426新能源4班', joinDate:'2023-09-01' },
+  { id:'zhongtianxiang', name:'钟天翔', dept:'市场部', role:'member', phone:'13800000108', grade:'425大数据中英1班', joinDate:'2023-09-01' },
+  { id:'hejiatong', name:'和家同', dept:'市场部', role:'member', phone:'13800000109', grade:'426思政班', joinDate:'2023-09-01' },
+  { id:'raohanzhi', name:'饶涵芝', dept:'市场部', role:'member', phone:'13800000110', grade:'425软工一班', joinDate:'2023-09-01' },
+  { id:'shengli', name:'盛莉', dept:'市场部', role:'member', phone:'13800000111', grade:'424商务英语2班', joinDate:'2023-09-01' },
+  { id:'mkt1', name:'市场部成员O', dept:'市场部', role:'member', phone:'13800000112', grade:'演示班级', joinDate:'2023-09-01' },
+
+  // 兴趣小组 20 人
+  { id:'yakeqin', name:'晏可秦', dept:'兴趣小组', role:'league', phone:'13800000121', grade:'424汉语言文学4班', joinDate:'2023-09-01' },
+  { id:'xuwenfei', name:'徐雯菲', dept:'兴趣小组', role:'member', phone:'13800000122', grade:'426汉语言文学2班', joinDate:'2023-09-01' },
+  { id:'liling', name:'李玲', dept:'兴趣小组', role:'member', phone:'13800000123', grade:'425环境工程1班', joinDate:'2023-09-01' },
+  { id:'zhangmin', name:'张敏', dept:'兴趣小组', role:'member', phone:'13800000124', grade:'426数应2班', joinDate:'2023-09-01' },
+  { id:'huangshuhang', name:'黄书航', dept:'兴趣小组', role:'member', phone:'13800000125', grade:'426儿康2班', joinDate:'2023-09-01' },
+  { id:'liubingyan', name:'刘冰雁', dept:'兴趣小组', role:'member', phone:'13800000126', grade:'426生态学2班', joinDate:'2023-09-01' },
+  { id:'liujijie', name:'刘霁颉', dept:'兴趣小组', role:'member', phone:'13800000127', grade:'426生态学2班', joinDate:'2023-09-01' },
+  { id:'huangmengling', name:'黄梦玲', dept:'兴趣小组', role:'member', phone:'13800000128', grade:'426小学教育1班', joinDate:'2023-09-01' },
+  { id:'liaoxinyi', name:'廖心怡', dept:'兴趣小组', role:'member', phone:'13800000129', grade:'426数应2班', joinDate:'2023-09-01' },
+  { id:'zhangzuwen', name:'张祖文', dept:'兴趣小组', role:'member', phone:'13800000130', grade:'425环境工程2班', joinDate:'2023-09-01' },
+  { id:'zhang-sichen', name:'张思晨', dept:'兴趣小组', role:'member', phone:'13800000131', grade:'425光电5班', joinDate:'2023-09-01' },
+  { id:'wanminghao', name:'万明昊', dept:'兴趣小组', role:'member', phone:'13800000132', grade:'425人工智能4班', joinDate:'2023-09-01' },
+  { id:'jiangjiating', name:'姜家听', dept:'兴趣小组', role:'member', phone:'13800000133', grade:'425软件工程1班', joinDate:'2023-09-01' },
+  { id:'huangziying', name:'黄子英', dept:'兴趣小组', role:'member', phone:'13800000134', grade:'425财务管理1班', joinDate:'2023-09-01' },
+  { id:'jiangzhi', name:'江芝', dept:'兴趣小组', role:'member', phone:'13800000135', grade:'425生态学1班', joinDate:'2023-09-01' },
+  { id:'liwenqing', name:'李雯清', dept:'兴趣小组', role:'member', phone:'13800000136', grade:'425人力资源1班', joinDate:'2023-09-01' },
+  { id:'huyaoyao', name:'胡瑶瑶', dept:'兴趣小组', role:'member', phone:'13800000137', grade:'424科学教育一班', joinDate:'2023-09-01' },
+  { id:'grp1', name:'兴趣小组成员P', dept:'兴趣小组', role:'member', phone:'13800000138', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'grp2', name:'兴趣小组成员Q', dept:'兴趣小组', role:'member', phone:'13800000139', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'grp3', name:'兴趣小组成员R', dept:'兴趣小组', role:'member', phone:'13800000140', grade:'演示班级', joinDate:'2023-09-01' }
+];
+
+const DATA_NOTICES = [
+  { id:1, title:'3 创赛 · 豫践书咖项目立项及分工通知', dept:'主席团', time:'2026-10-15 10:00', author:'杨梦琳', content:'项目由杨梦琳、刘姝彤担任负责人，指导老师为创新创业学院院长毛永刚。请项目组成员本周五前提交备赛分工表。', readBy:['admin'] },
+  { id:2, title:'豫践书咖项目推进协调会', dept:'主席团', time:'2026-10-18 14:30', author:'毛永刚', content:'请杨梦琳、刘姝彤及项目组成员参会，沟通 3 创赛书咖项目的备赛进度与分工。', readBy:['admin','chair1'] },
+  { id:3, title:'中心管理系统项目实施启动通知', dept:'信息化部', time:'2026-11-01 09:00', author:'王俊宇', content:'管理系统项目由王俊宇牵头，信息化部负责原型开发、功能迭代与内部试用，请相关成员按排期推进。', readBy:[] }
+];
+
+const DATA_ACTIVITIES = [
+  { id:1, name:'3创赛 · 豫践书咖项目', date:'2026-10-15', dept:'人资部', summary:'项目负责人：杨梦琳（中心主席）、刘姝彤；指导老师：创新创业学院院长毛永刚，项目按计划推进中。', joiners:'杨梦琳、刘姝彤及项目组全体成员' },
+  { id:2, name:'AIGC 项目开展', date:'2026-10-22', dept:'兴趣小组', summary:'AIGC 方向项目启动，组织成员开展技术研讨、方案梳理与落地推进。', joiners:'兴趣小组全体参与成员' },
+  { id:3, name:'创新创业中心管理系统项目实施', date:'2026-11-01', dept:'信息化部', summary:'项目负责人：王俊宇，完成系统原型开发、功能迭代与内部测试。', joiners:'王俊宇、信息化部全体成员' }
+];
+
+const DATA_TASKS = [
+  { id:1, title:'推进豫践书咖项目备赛材料', ownerId:'liushutong', ownerName:'刘姝彤', dept:'人资部', due:'11-10', status:'进行中', content:'配合主席杨梦琳整理 3 创赛书咖项目的商业计划书与现场展示材料。' },
+  { id:2, title:'AIGC 项目方案落地', ownerId:'yakeqin', ownerName:'晏可秦', dept:'兴趣小组', due:'11-08', status:'进行中', content:'梳理 AIGC 项目方向，完成成员分工与阶段性方案输出。' },
+  { id:3, title:'中心管理系统开发与测试', ownerId:'wangjunyu', ownerName:'王俊宇', dept:'信息化部', due:'11-15', status:'未开始', content:'推进管理系统原型开发、功能联调与内部试用反馈收集。' }
+];
+
+const DATA_DUTIES = [
+  { id:1, memberId:'wangjunyu', memberName:'王俊宇', date:'2023-11-06', time:'14:00-16:00', place:'大活 302', status:'已出勤' },
+  { id:2, memberId:'xiexiqian', memberName:'谢西茜', date:'2023-11-08', time:'16:00-18:00', place:'大活 305', status:'待签到' },
+  { id:3, memberId:'admin', memberName:'毛永刚', date:'2026-11-10', time:'10:00-12:00', place:'办公室', status:'待签到' }
+];
+
+const DATA_FINANCES = [
+  { id:1, date:'2026-10-16', type:'支出', amount:120.00, purpose:'豫践书咖项目物料制作', handler:'陈亚梅', note:'已开具发票' },
+  { id:2, date:'2026-10-08', type:'收入', amount:2000.00, purpose:'学院下拨项目活动经费', handler:'张馨予', note:'已入账' },
+  { id:3, date:'2026-11-02', type:'报销', amount:85.50, purpose:'AIGC 项目研讨耗材', handler:'杨梦琳', note:'待审批' }
+];
+
+// 新增模块初始假数据
+const DATA_PU = [
+  { id:1, ownerId:'chair1', ownerName:'杨梦琳', name:'3 创赛 · 豫践书咖项目', category:'学科竞赛', date:'2026-10-15', credit:2.0, status:'已通过' },
+  { id:2, ownerId:'liushutong', ownerName:'刘姝彤', name:'3 创赛 · 豫践书咖项目', category:'学科竞赛', date:'2026-10-15', credit:2.0, status:'已通过' },
+  { id:3, ownerId:'wangjunyu', ownerName:'王俊宇', name:'创新创业中心管理系统项目实施', category:'技能培训', date:'2026-11-01', credit:1.5, status:'待审核' },
+  { id:4, ownerId:'yakeqin', ownerName:'晏可秦', name:'AIGC 项目开展', category:'社会实践', date:'2026-10-22', credit:1.0, status:'已通过' }
+];
+
+const DATA_MAILS = [
+  { id:1, toId:'xiexiqian', fromId:'admin', fromName:'毛永刚', toName:'谢西茜', subject:'提交本月项目进展材料', type:'通知', time:'2026-11-05 09:20', body:'请于本周五前把管理系统项目的阶段进展材料发到我的邮箱。' },
+  { id:2, toId:'admin', fromId:'lihuiyao', fromName:'李慧瑶', toName:'毛永刚', subject:'活动宣传素材汇总', type:'事务', time:'2026-11-04 16:10', body:'附件为近期项目宣传素材汇总，请查收。' }
+];
+
+const DATA_MEMOS = [
+  { id:1, ownerId:'admin', title:'周三例会准备事项', content:'1. 收集各部门周报\n2. 确认下周活动场地\n3. 跟进PU学分审核', time:'2023-11-03 10:00' }
+];
+
+createApp({
+  setup() {
+    // ===== 基础状态 =====
+    const state = reactive({ loggedIn:false, view:'dashboard', role:'teacher', currentUserId:'admin', sidebarOpen:false });
+    const loginForm = reactive({ account:'admin', password:'123456' });
+    const toast = reactive({ show:false, msg:'' });
+    const modal = reactive({ show:false, type:'', title:'', data:null });
+    const formModal = reactive({ show:false, type:'', title:'', label1:'', label2:'', data:{ field1:'', field2:'', field3:'', content:'' } });
+    const profileForm = reactive({});
+    const profileTab = ref('att');
+
+    // ===== 操作数据 =====
+    const members = ref([...DATA_MEMBERS]);
+    const notices = ref([...DATA_NOTICES]);
+    const activities = ref([...DATA_ACTIVITIES]);
+    const tasks = ref([...DATA_TASKS]);
+    const duties = ref([...DATA_DUTIES]);
+    const finances = ref([...DATA_FINANCES]);
+    const puCredits = ref([...DATA_PU]);
+    const mails = ref([...DATA_MAILS]);
+    const memos = ref([...DATA_MEMOS]);
+
+    // ===== 新增：AI 助手状态 =====
+    const aiPanelOpen = ref(false);
+    const aiMessages = ref([]);
+    const aiInput = ref('');
+
+    // ===== 新增：私信/邮箱状态 =====
+    const msgTab = ref('contact');
+    const contactFilter = ref('全部');
+    const activeChat = ref(null);
+    const imInput = ref('');
+    const imRecords = reactive({}); // key: pair_a_b -> 消息数组
+    const mailTab = ref('inbox');
+    const mailForm = reactive({ show:false, toId:'', subject:'', type:'通知', body:'' });
+
+    // ===== 新增：PU / 备忘录状态 =====
+    const puFilter = ref('全部');
+    const memoEditing = ref(null);
+
+    const currentUser = computed(() => members.value.find(m => m.id === state.currentUserId) || members.value[0]);
+
+    // ===== 工具方法 =====
+    const showToast = (msg) => { toast.msg = msg; toast.show = true; setTimeout(() => toast.show = false, 2000); };
+    const mockAction = (msg) => showToast(msg);
+    const roleLabel = (role) => ROLE_LABEL[role] || '未知角色';
+    const todayLabel = new Date().toLocaleDateString('zh-CN', { month:'long', day:'numeric', weekday:'long' });
+    const nowStr = () => new Date().toLocaleString('zh-CN', { hour12:false });
+    const allDepts = ALL_DEPTS;
+
+    // ===== 登录 / 退出 =====
+    const doLogin = () => {
+      if (!loginForm.account) return showToast('请输入账号');
+      const matched = members.value.find(m => m.id === loginForm.account);
+      if (matched) { state.currentUserId = matched.id; state.role = matched.role; }
+      else { state.currentUserId = 'admin'; state.role = 'teacher'; }
+      state.loggedIn = true; state.view = 'dashboard';
+      showToast('登录成功');
+    };
+    const logout = () => { state.loggedIn = false; state.view = 'dashboard'; };
+
+    const onRoleChange = () => {
+      const map = { teacher:'admin', chair:'chair1', vice:'zhangxinyu', minister:'daiyuxi', deputy:'caiyuechao', league:'yakeqin', member:'wangruyun' };
+      state.currentUserId = map[state.role] || 'admin';
+      const isAllowed = visibleMenus.value.some(m => m.key === state.view);
+      if (!isAllowed) state.view = 'dashboard';
+      showToast('角色已切换为：' + roleLabel(state.role));
+    };
+
+    // ===== 菜单与权限 =====
+    const MENUS = [
+      { key:'dashboard', label:'首页看板', icon:'📋' },
+      { key:'profile', label:'个人中心', icon:'👤' },
+      { key:'notice', label:'通知公告', icon:'📢' },
+      { key:'hr', label:'人事档案', icon:'👥' },
+      { key:'attendance', label:'考勤值班', icon:'🕒' },
+      { key:'activity', label:'活动台账', icon:'📁' },
+      { key:'task', label:'任务跟进', icon:'✅' },
+      { key:'finance', label:'财务登记', icon:'💰' },
+      { key:'stats', label:'数据总览', icon:'📊' },
+      { key:'permission', label:'权限后台', icon:'⚙️' },
+      // 新增 4 个菜单
+      { key:'aiassist', label:'AI智能助手', icon:'🤖' },
+      { key:'mailmsg', label:'通讯录&私信&邮箱', icon:'📬' },
+      { key:'pucredit', label:'PU口袋学分', icon:'🎓' },
+      { key:'memo', label:'个人备忘录', icon:'📝' }
+    ];
+
+    const visibleMenus = computed(() => {
+      const r = state.role;
+      if (r === 'teacher') return MENUS;
+      if (r === 'chair' || r === 'vice') return MENUS.filter(m => m.key !== 'permission');
+      if (r === 'minister' || r === 'deputy') return MENUS.filter(m => !['stats','permission'].includes(m.key));
+      // 团支书（晏可秦）：按部长级权限，不含数据总览与权限后台
+      if (r === 'league') return MENUS.filter(m => !['stats','permission'].includes(m.key));
+      if (r === 'member') return MENUS.filter(m => ['dashboard','profile','notice','activity','task','aiassist','mailmsg','pucredit','memo'].includes(m.key));
+      return [];
+    });
+
+    const currentMenuLabel = computed(() => { const m = MENUS.find(x => x.key === state.view); return m ? m.label : '首页'; });
+    const go = (key) => { state.view = key; state.sidebarOpen = false; };
+
+    // ===== 按钮权限 =====
+    const canStats = computed(() => ['teacher','chair','vice'].includes(state.role));
+    const canManageNotice = computed(() => ['teacher','chair','vice','minister','deputy','league'].includes(state.role));
+    const canManageHR = computed(() => ['teacher','chair','vice','minister','deputy','league'].includes(state.role));
+    const canManageActivity = computed(() => ['teacher','chair','vice','minister','deputy','league'].includes(state.role));
+    const canManageTask = computed(() => ['teacher','chair','vice','minister','deputy','league'].includes(state.role));
+    const canManageFinance = computed(() => ['teacher','chair'].includes(state.role));
+    const canEditPu = computed(() => true); // 所有人可登记自己的 PU 学分
+
+    // ===== 首页看板 =====
+    const alerts = computed(() => {
+      if (!canStats.value) return [];
+      return ['信息化部：管理系统项目已进入联调阶段，请关注进度。', '人资部：豫践书咖项目备赛材料即将到期，请催促负责人。'];
+    });
+
+    const myTodos = computed(() => {
+      const list = [];
+      const unread = notices.value.filter(n => !n.readBy.includes(state.currentUserId));
+      if (unread.length > 0) list.push({ key:'n_'+unread[0].id, typeLabel:'待确认通知', title:unread[0].title, deadline:unread[0].time, tagClass:'tag-orange', actionText:'标为已读', original:unread[0], actionType:'notice' });
+      const duty = duties.value.find(d => d.memberId === state.currentUserId && d.status === '待签到');
+      if (duty) list.push({ key:'d_'+duty.id, typeLabel:'待签到', title:`值班：${duty.place}`, deadline:duty.date+' '+duty.time, tagClass:'tag-blue', actionText:'去签到', original:duty, actionType:'duty' });
+      const task = tasks.value.find(t => t.ownerId === state.currentUserId && t.status !== '已完成');
+      if (task) list.push({ key:'t_'+task.id, typeLabel:'待提交任务', title:task.title, deadline:task.due, tagClass:'tag-red', actionText:'去提交', original:task, actionType:'task' });
+      return list;
+    });
+
+    const handleTodo = (todo) => {
+      if (todo.actionType === 'notice') { todo.original.readBy.push(state.currentUserId); showToast('已标记为已读'); }
+      else if (todo.actionType === 'duty') { todo.original.status = '已出勤'; showToast('签到成功'); }
+      else if (todo.actionType === 'task') { todo.original.status = '已完成'; showToast('任务状态已更新'); }
+    };
+
+    const myAttend = computed(() => {
+      const my = duties.value.filter(d => d.memberId === state.currentUserId);
+      const total = my.length || 1;
+      const present = my.filter(d => d.status === '已出勤').length;
+      const leave = my.filter(d => d.status === '已请假').length;
+      const absent = my.filter(d => d.status === '缺勤').length;
+      return { total:my.length, present, leave, absent, rate:Math.round(present/total*100) };
+    });
+
+    const myActivities = computed(() => activities.value.slice(0,2));
+    const myTaskStat = computed(() => {
+      const my = tasks.value.filter(t => t.ownerId === state.currentUserId);
+      const done = my.filter(t => t.status === '已完成').length;
+      return { total:my.length, done, rate:my.length ? Math.round(done/my.length*100) : 0 };
+    });
+    const myOpenTasks = computed(() => tasks.value.filter(t => t.ownerId === state.currentUserId && t.status !== '已完成'));
+
+    // ===== 个人中心 =====
+    watch(() => currentUser.value, (u) => {
+      Object.assign(profileForm, { name:u.name, grade:u.grade, dept:u.dept, position:roleLabel(u.role), phone:u.phone, major:'—', joinDate:u.joinDate });
+    }, { immediate:true });
+
+    const saveProfile = () => {
+      if (!profileForm.name || !profileForm.phone) return showToast('昵称和手机号必填');
+      const u = members.value.find(m => m.id === state.currentUserId);
+      if (u) { u.name = profileForm.name; u.grade = profileForm.grade; u.dept = profileForm.dept; u.phone = profileForm.phone; u.joinDate = profileForm.joinDate; showToast('资料已保存'); }
+    };
+    const openPwd = () => { formModal.type='pwd'; formModal.title='修改密码'; formModal.label1='原密码'; formModal.label2=''; formModal.data={ field1:'', field2:'', field3:'', content:'' }; formModal.show = true; };
+    const myDuties = computed(() => duties.value.filter(d => d.memberId === state.currentUserId));
+    const myDoneTasks = computed(() => tasks.value.filter(t => t.ownerId === state.currentUserId && t.status === '已完成'));
+
+    // ===== 通知 =====
+    const sortedNotices = computed(() => [...notices.value].sort((a,b) => b.id - a.id));
+    const openNotice = (n) => { modal.show = true; modal.type = 'noticeDetail'; modal.title = '通知详情'; modal.data = n; };
+    const markNoticeRead = (n) => { if(!n.readBy.includes(state.currentUserId)) n.readBy.push(state.currentUserId); modal.show = false; showToast('已读'); };
+    const openNoticeForm = () => { formModal.type='notice'; formModal.title='发布通知'; formModal.label1='通知标题'; formModal.label2='接收范围'; formModal.data={ field1:'', field2:'全部', field3:'', content:'' }; formModal.show = true; };
+
+    // ===== 人事 =====
+    const hrFilter = ref('全部');
+    const filteredMembers = computed(() => hrFilter.value === '全部' ? members.value : members.value.filter(m => m.dept === hrFilter.value));
+    const openMember = (m) => { modal.show = true; modal.type = 'memberDetail'; modal.title = '成员详情'; modal.data = m; };
+    const openHRForm = () => { formModal.type='member'; formModal.title='新增成员'; formModal.label1='成员姓名'; formModal.label2='所属部门'; formModal.data={ field1:'', field2:'运营部', field3:'', content:'职务备注' }; formModal.show = true; };
+
+    // ===== 考勤 =====
+    const pagedDuties = computed(() => duties.value);
+    const updateDuty = (d, status) => { d.status = status; showToast('已更新状态：' + status); };
+    const statusTagClass = (status) => {
+      if (status === '已出勤' || status === '已完成' || status === '已通过') return 'tag-green';
+      if (status === '待签到' || status === '进行中' || status === '待审核') return 'tag-orange';
+      if (status === '已请假') return 'tag-blue';
+      if (status === '缺勤' || status === '未通过') return 'tag-red';
+      return 'tag-gray';
+    };
+
+    // ===== 活动 =====
+    const actFilter = ref('全部');
+    const filteredActivities = computed(() => actFilter.value === '全部' ? activities.value : activities.value.filter(a => a.dept === actFilter.value));
+    const openActivity = (a) => { modal.show = true; modal.type = 'activityDetail'; modal.title = '活动详情'; modal.data = a; };
+    const openActivityForm = () => { formModal.type='activity'; formModal.title='新建活动'; formModal.label1='活动名称'; formModal.label2='主办部门'; formModal.data={ field1:'', field2:'运营部', field3:'', content:'' }; formModal.show = true; };
+
+    // ===== 任务 =====
+    const taskFilter = ref('全部');
+    const filteredTasks = computed(() => taskFilter.value === '全部' ? tasks.value : tasks.value.filter(t => t.status === taskFilter.value));
+    const updateTaskStatus = (t) => {
+      if (t.status === '未开始') { t.status = '进行中'; showToast('已开始执行'); }
+      else if (t.status === '进行中') { t.status = '已完成'; showToast('任务已完成'); }
+    };
+    const openTaskForm = () => { formModal.type='task'; formModal.title='下发任务'; formModal.label1='任务名称'; formModal.label2='指派部门'; formModal.data={ field1:'', field2:'运营部', field3:'', content:'' }; formModal.show = true; };
+
+    // ===== 财务 =====
+    const financeStats = computed(() => {
+      let income = 0, expense = 0;
+      finances.value.forEach(f => { if (f.type === '收入') income += f.amount; else expense += f.amount; });
+      return { income:income.toFixed(2), expense:expense.toFixed(2), balance:(income-expense).toFixed(2) };
+    });
+    const openFinanceForm = () => { formModal.type='finance'; formModal.title='登记收支'; formModal.label1='用途说明'; formModal.label2='类型'; formModal.data={ field1:'', field2:'支出', field3:'', content:'' }; formModal.show = true; };
+
+    // ===== 数据总览 =====
+    const statsDeptCount = computed(() => {
+      const count = {}; ALL_DEPTS.forEach(d => count[d] = 0);
+      members.value.forEach(m => { if (count[m.dept] !== undefined) count[m.dept]++; });
+      return count;
+    });
+    const taskCompletionRate = computed(() => { const total = tasks.value.length || 1; const done = tasks.value.filter(t => t.status === '已完成').length; return Math.round(done/total*100); });
+
+    // ===== 新增：AI 助手 =====
+    const toggleAiPanel = () => { aiPanelOpen.value = !aiPanelOpen.value; };
+    const sendAi = () => {
+      const q = aiInput.value.trim();
+      if (!q) return;
+      aiMessages.value.push({ role:'user', text:q });
+      aiInput.value = '';
+      setTimeout(() => {
+        let reply = '这是演示回复，暂未接入真实大模型接口～你可以继续询问通知、任务、考勤等相关问题。';
+        if (q.includes('通知') || q.includes('公告')) reply = '当前共有 ' + notices.value.length + ' 条通知，可在「通知公告」菜单查看详情。';
+        else if (q.includes('考勤') || q.includes('签到')) reply = '考勤记录可在「考勤值班」菜单查看，待签到的值班可直接点击签到。';
+        else if (q.includes('任务')) reply = '你当前有 ' + myOpenTasks.value.length + ' 个进行中/未开始的任务，可在「任务跟进」处理。';
+        else if (q.includes('学分') || q.includes('PU')) reply = 'PU 学分记录可在「PU口袋学分」菜单登记与查看。';
+        aiMessages.value.push({ role:'bot', text:reply });
+      }, 300);
+    };
+
+    // ===== 新增：通讯录 / 私信 =====
+    const contactMembers = computed(() => {
+      let list = members.value.filter(m => m.id !== state.currentUserId);
+      // 部长仅看本部门；主席/副主席/老师/干事可见全部（干事可查看通讯录并发私信）
+      if (['minister','deputy','league'].includes(state.role)) list = list.filter(m => m.dept === currentUser.value.dept);
+      if (contactFilter.value !== '全部') list = list.filter(m => m.dept === contactFilter.value);
+      return list;
+    });
+
+    const pairKey = (a, b) => [a, b].sort().join('_');
+    const openChat = (m) => { activeChat.value = m; msgTab.value = 'im'; };
+    const chatMessages = (otherId) => imRecords[pairKey(state.currentUserId, otherId)] || [];
+    // 对方未回复前，只能发一句话：最后一条是自己发的则不可再发
+    const canSendIm = computed(() => {
+      if (!activeChat.value) return false;
+      const list = chatMessages(activeChat.value.id);
+      const last = list[list.length - 1];
+      return !last || last.from !== state.currentUserId;
+    });
+    const sendIm = () => {
+      const text = imInput.value.trim();
+      if (!text || !activeChat.value) return;
+      if (!canSendIm.value) return showToast('对方尚未回复，暂时无法继续发送');
+      const key = pairKey(state.currentUserId, activeChat.value.id);
+      if (!imRecords[key]) imRecords[key] = [];
+      imRecords[key].push({ from:state.currentUserId, text, time:nowStr() });
+      imInput.value = '';
+      showToast('私信已发送');
+    };
+
+    // ===== 新增：内部邮箱 =====
+    const inboxMails = computed(() => mails.value.filter(m => m.toId === state.currentUserId));
+    const sentMails = computed(() => mails.value.filter(m => m.fromId === state.currentUserId));
+    const openMailForm = () => { mailForm.show = true; mailForm.toId = ''; mailForm.subject = ''; mailForm.type = '通知'; mailForm.body = ''; };
+    const openMail = (m) => { modal.show = true; modal.type = 'mailDetail'; modal.title = '邮件详情'; modal.data = m; };
+    const sendMail = () => {
+      if (!mailForm.toId || !mailForm.subject) return showToast('请选择收件人并填写主题');
+      const to = members.value.find(m => m.id === mailForm.toId);
+      mails.value.unshift({ id:Date.now(), toId:mailForm.toId, fromId:state.currentUserId, fromName:currentUser.value.name, toName:to ? to.name : '未知', subject:mailForm.subject, type:mailForm.type, time:nowStr(), body:mailForm.body });
+      mailForm.show = false;
+      showToast('邮件已发送');
+    };
+
+    // ===== 新增：PU 学分 =====
+    const filteredPu = computed(() => {
+      let list = puCredits.value;
+      // 权限：主席/副主席/老师看全部；部长/副部长看本部门；干事仅看自己
+      if (['teacher','chair','vice'].includes(state.role)) { /* 全部 */ }
+      else if (['minister','deputy','league'].includes(state.role)) list = list.filter(p => { const m = members.value.find(x => x.id === p.ownerId); return m && m.dept === currentUser.value.dept; });
+      else list = list.filter(p => p.ownerId === state.currentUserId);
+      if (puFilter.value !== '全部') list = list.filter(p => p.status === puFilter.value);
+      return list;
+    });
+    const puTagClass = (status) => statusTagClass(status);
+    const openPuForm = () => { formModal.type='pu'; formModal.title='登记 PU 学分'; formModal.label1='活动名称'; formModal.label2='活动类型'; formModal.data={ field1:'', field2:'文体活动', field3:'', content:'' }; formModal.show = true; };
+
+    // ===== 新增：备忘录 =====
+    const myMemos = computed(() => memos.value.filter(m => m.ownerId === state.currentUserId));
+    const openMemoForm = (m) => {
+      memoEditing.value = m || null;
+      formModal.type='memo'; formModal.title = m ? '编辑备忘录' : '新建备忘录'; formModal.label1='标题'; formModal.label2='';
+      formModal.data = m ? { field1:m.title, field2:'', field3:'', content:m.content } : { field1:'', field2:'', field3:'', content:'' };
+      formModal.show = true;
+    };
+    const deleteMemo = (m) => { memos.value = memos.value.filter(x => x.id !== m.id); showToast('备忘录已删除'); };
+
+    // ===== 表单提交总控（含新增 pu / memo 分支）=====
+    const submitForm = () => {
+      if (!formModal.data.field1) return showToast('请填写必填项');
+
+      if (formModal.type === 'notice') {
+        notices.value.push({ id:Date.now(), title:formModal.data.field1, dept:currentUser.value.dept, time:nowStr(), author:currentUser.value.name, content:formModal.data.content, readBy:[] });
+        showToast('通知发布成功');
+      } else if (formModal.type === 'member') {
+        members.value.push({ id:'user_'+Date.now(), name:formModal.data.field1, dept:formModal.data.field2, role:'member', phone:'13800000000', grade:'演示班级', joinDate:new Date().toISOString().split('T')[0] });
+        showToast('成员新增成功');
+      } else if (formModal.type === 'activity') {
+        activities.value.push({ id:Date.now(), name:formModal.data.field1, date:new Date().toISOString().split('T')[0], dept:formModal.data.field2, summary:formModal.data.content, joiners:'全体成员' });
+        showToast('活动已归档');
+      } else if (formModal.type === 'task') {
+        const deptOwner = members.value.find(m => m.dept === formModal.data.field2 && ['minister','deputy','league'].includes(m.role)) || members.value.find(m => m.dept === formModal.data.field2) || currentUser.value;
+        tasks.value.push({ id:Date.now(), title:formModal.data.field1, ownerId:deptOwner.id, ownerName:deptOwner.name, dept:formModal.data.field2, due:'本月内', status:'未开始', content:formModal.data.content });
+        showToast('任务已下发');
+      } else if (formModal.type === 'finance') {
+        if(!formModal.data.field3) return showToast('请填写金额');
+        finances.value.unshift({ id:Date.now(), date:new Date().toISOString().split('T')[0], type:formModal.data.field2, amount:parseFloat(formModal.data.field3), purpose:formModal.data.field1, handler:currentUser.value.name, note:'系统录入' });
+        showToast('账单已登记');
+      } else if (formModal.type === 'pu') {
+        if(!formModal.data.field3) return showToast('请填写 PU 学分');
+        puCredits.value.unshift({ id:Date.now(), ownerId:state.currentUserId, ownerName:currentUser.value.name, name:formModal.data.field1, category:formModal.data.field2, date:new Date().toISOString().split('T')[0], credit:parseFloat(formModal.data.field3), status:'待审核' });
+        showToast('学分记录已提交，待审核');
+      } else if (formModal.type === 'memo') {
+        if (memoEditing.value) {
+          memoEditing.value.title = formModal.data.field1; memoEditing.value.content = formModal.data.content;
+          showToast('备忘录已更新');
+        } else {
+          memos.value.push({ id:Date.now(), ownerId:state.currentUserId, title:formModal.data.field1, content:formModal.data.content, time:nowStr() });
+          showToast('备忘录已保存');
+        }
+      } else if (formModal.type === 'pwd') {
+        showToast('密码修改成功，请重新登录'); formModal.show = false; setTimeout(() => logout(), 1000); return;
+      }
+      formModal.show = false;
+    };
+
+    const closeModal = () => { modal.show = false; };
+
+    return {
+      state, loginForm, toast, modal, formModal, profileForm, profileTab,
+      members, notices, activities, tasks, duties, finances, puCredits, mails, memos,
+      currentUser, ROLE_LABEL, allDepts, todayLabel,
+      doLogin, logout, onRoleChange, visibleMenus, currentMenuLabel, go,
+      roleLabel, mockAction, canStats, canManageNotice, canManageHR, canManageActivity, canManageTask, canManageFinance, canEditPu,
+      alerts, myTodos, handleTodo, myAttend, myActivities, myTaskStat, myOpenTasks,
+      saveProfile, openPwd, myDuties, myDoneTasks,
+      sortedNotices, openNotice, markNoticeRead, openNoticeForm,
+      hrFilter, filteredMembers, openMember, openHRForm,
+      pagedDuties, updateDuty, statusTagClass,
+      actFilter, filteredActivities, openActivity, openActivityForm,
+      taskFilter, filteredTasks, updateTaskStatus, openTaskForm,
+      financeStats, openFinanceForm,
+      statsDeptCount, taskCompletionRate, submitForm, closeModal,
+      // 新增模块返回值
+      aiPanelOpen, aiMessages, aiInput, toggleAiPanel, sendAi,
+      msgTab, contactFilter, contactMembers, activeChat, imInput, openChat, chatMessages, canSendIm, sendIm,
+      mailTab, inboxMails, sentMails, mailForm, openMailForm, sendMail, openMail,
+      puFilter, filteredPu, puTagClass, openPuForm,
+      myMemos, openMemoForm, deleteMemo
+    };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
