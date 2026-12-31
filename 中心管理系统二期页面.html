@@ -294,8 +294,8 @@ input,select,textarea,button{font-family:inherit}
       </div>
       <button class="btn btn-primary btn-block" style="height:38px;margin-top:6px" @click="doLogin">登 录</button>
       <p class="login-tip">
-        演示账号：admin（指导老师）· wangsiyuan（主席）<br>
-        liyutong（副主席）· zhanghao（部长）· sunmeng（干事）<br>
+        演示账号：admin（指导老师）· p57（主席）<br>
+        p38（副主席）· p83（部长）· p50（干事）<br>
         输入其它账号将默认以「指导老师」身份进入
       </p>
     </div>
@@ -868,18 +868,18 @@ const ALL_DEPTS = ['主席团', '办公室', '宣传部', '项目部', '外联�
 
 const DATA_MEMBERS = [
   { id: 'admin', name: '指导老师', dept: '创新创业中心', role: 'teacher', phone: '13800000000', grade: '教师', joinDate: '2020-09-01' },
-  { id: 'wangsiyuan', name: '周子轩', dept: '主席团', role: 'chair', phone: '13800000001', grade: '2021级', joinDate: '2022-09-10' },
-  { id: 'liyutong', name: '陈雨欣', dept: '主席团', role: 'vice', phone: '13800000002', grade: '2021级', joinDate: '2022-09-10' },
-  { id: 'zhanghao', name: '陈一鸣', dept: '宣传部', role: 'minister', phone: '13800000003', grade: '2022级', joinDate: '2023-03-15' },
-  { id: 'sunmeng', name: '杨晓彤', dept: '项目部', role: 'member', phone: '13800000004', grade: '2023级', joinDate: '2023-10-01' },
-  { id: 'zhaolei', name: '周天宇', dept: '项目部', role: 'member', phone: '13800000005', grade: '2023级', joinDate: '2023-10-01' },
-  { id: 'qianjin', name: '刘俊杰', dept: '外联部', role: 'member', phone: '13800000006', grade: '2023级', joinDate: '2023-10-01' },
-  { id: 'wuyan', name: '黄浩然', dept: '办公室', role: 'member', phone: '13800000007', grade: '2023级', joinDate: '2023-10-01' }
+  { id: 'p57', name: '周子轩', dept: '主席团', role: 'chair', phone: '13800000001', grade: '2021级', joinDate: '2022-09-10' },
+  { id: 'p38', name: '陈雨欣', dept: '主席团', role: 'vice', phone: '13800000002', grade: '2021级', joinDate: '2022-09-10' },
+  { id: 'p83', name: '陈一鸣', dept: '宣传部', role: 'minister', phone: '13800000003', grade: '2022级', joinDate: '2023-03-15' },
+  { id: 'p50', name: '杨晓彤', dept: '项目部', role: 'member', phone: '13800000004', grade: '2023级', joinDate: '2023-10-01' },
+  { id: 'p92', name: '周天宇', dept: '项目部', role: 'member', phone: '13800000005', grade: '2023级', joinDate: '2023-10-01' },
+  { id: 'p45', name: '刘俊杰', dept: '外联部', role: 'member', phone: '13800000006', grade: '2023级', joinDate: '2023-10-01' },
+  { id: 'p61', name: '黄浩然', dept: '办公室', role: 'member', phone: '13800000007', grade: '2023级', joinDate: '2023-10-01' }
 ];
 
 const DATA_NOTICES = [
   { id: 1, title: '关于开展秋季纳新工作的通知', dept: '主席团', time: '2023-10-15 10:00', author: '朱晓峰', content: '请各部门于本周五前提交纳新计划，场地由办公室统一协调。', readBy: ['admin'] },
-  { id: 2, title: '财务报销规范培训会议', dept: '办公室', time: '2023-10-12 14:30', author: '指导老师', content: '本周四下午大活302，请各部门派一名代表参加报销培训，带好本部门发票。', readBy: ['admin', 'wangsiyuan'] },
+  { id: 2, title: '财务报销规范培训会议', dept: '办公室', time: '2023-10-12 14:30', author: '指导老师', content: '本周四下午大活302，请各部门派一名代表参加报销培训，带好本部门发票。', readBy: ['admin', 'p57'] },
   { id: 3, title: '“互联网+”大赛动员会', dept: '项目部', time: '2023-10-10 09:00', author: '宋子轩', content: '动员会将于明晚举行，请所有参赛队伍准时参加。', readBy: [] }
 ];
 
@@ -890,14 +890,14 @@ const DATA_ACTIVITIES = [
 ];
 
 const DATA_TASKS = [
-  { id: 1, title: '撰写“创客大赛”宣传推文', ownerId: 'zhanghao', ownerName: '宋子轩', dept: '宣传部', due: '10-25', status: '进行中', content: '需要包含比赛背景、报名方式、奖金设置等内容。' },
-  { id: 2, title: '借活动场地及设备', ownerId: 'sunmeng', ownerName: '高雨桐', dept: '项目部', due: '10-22', status: '已完成', content: '大活 302，需要投影仪和麦克风。' },
-  { id: 3, title: '联系赞助商', ownerId: 'qianjin', ownerName: '林浩然', dept: '外联部', due: '11-01', status: '未开始', content: '联系周边商家争取赞助，至少两家。' }
+  { id: 1, title: '撰写“创客大赛”宣传推文', ownerId: 'p83', ownerName: '宋子轩', dept: '宣传部', due: '10-25', status: '进行中', content: '需要包含比赛背景、报名方式、奖金设置等内容。' },
+  { id: 2, title: '借活动场地及设备', ownerId: 'p50', ownerName: '高雨桐', dept: '项目部', due: '10-22', status: '已完成', content: '大活 302，需要投影仪和麦克风。' },
+  { id: 3, title: '联系赞助商', ownerId: 'p45', ownerName: '林浩然', dept: '外联部', due: '11-01', status: '未开始', content: '联系周边商家争取赞助，至少两家。' }
 ];
 
 const DATA_DUTIES = [
-  { id: 1, memberId: 'zhanghao', memberName: '宋子轩', date: '2023-11-06', time: '14:00-16:00', place: '大活 302', status: '已出勤' },
-  { id: 2, memberId: 'sunmeng', memberName: '高雨桐', date: '2023-11-08', time: '16:00-18:00', place: '大活 305', status: '待签到' },
+  { id: 1, memberId: 'p83', memberName: '宋子轩', date: '2023-11-06', time: '14:00-16:00', place: '大活 302', status: '已出勤' },
+  { id: 2, memberId: 'p50', memberName: '高雨桐', date: '2023-11-08', time: '16:00-18:00', place: '大活 305', status: '待签到' },
   { id: 3, memberId: 'admin', memberName: '指导老师', date: '2023-11-10', time: '10:00-12:00', place: '办公室', status: '待签到' }
 ];
 
@@ -974,8 +974,8 @@ createApp({
     // 角色切换
     const onRoleChange = () => {
       const roleToUserId = {
-        teacher: 'admin', chair: 'wangsiyuan', vice: 'liyutong', 
-        minister: 'zhanghao', member: 'sunmeng'
+        teacher: 'admin', chair: 'p57', vice: 'p38', 
+        minister: 'p83', member: 'p50'
       };
       state.currentUserId = roleToUserId[state.role] || 'admin';
       // 如果当前页面没有权限，退回首页
@@ -1221,7 +1221,7 @@ createApp({
       }
       else if (formModal.type === 'task') {
         tasks.value.push({
-          id: Date.now(), title: formModal.data.field1, ownerId: 'sunmeng', ownerName: '高雨桐', 
+          id: Date.now(), title: formModal.data.field1, ownerId: 'p50', ownerName: '高雨桐', 
           dept: formModal.data.field2, due: '本月内', status: '未开始', content: formModal.data.content
         });
         showToast('任务已下发');
@@ -1267,5 +1267,7 @@ createApp({
 </script>
 </body>
 </html>
+
+
 
 
