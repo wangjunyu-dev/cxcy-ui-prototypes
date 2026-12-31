@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -743,172 +743,172 @@ const ALL_DEPTS = ['主席团','运营部','财务部','人资部','品宣部','
 
 // ====== 真实成员数据（演示假数据，人数已按名单补齐）======
 const DATA_MEMBERS = [
-  { id:'admin', name:'毛永刚', dept:'创新创业学院', role:'teacher', phone:'13800000000', grade:'院长 · 指导老师', joinDate:'2020-09-01' },
+  { id:'admin', name:'王勇', dept:'创新创业学院', role:'teacher', phone:'13800000000', grade:'指导老师', joinDate:'2020-09-01' },
   // 主席团：1 主席 + 2 副主席
-  { id:'chair1', name:'杨梦琳', dept:'主席团', role:'chair', phone:'13800000001', grade:'2022级', joinDate:'2022-09-10' },
-  { id:'zhangxinyu', name:'张馨予', dept:'兴趣小组', role:'vice', phone:'13800000002', grade:'424人资2班', joinDate:'2022-09-10' },
-  { id:'vice2', name:'副主席（待补充）', dept:'主席团', role:'vice', phone:'13800000003', grade:'2022级', joinDate:'2022-09-10' },
+  { id:'chair1', name:'王艳', dept:'主席团', role:'chair', phone:'13800000001', grade:'2022级', joinDate:'2022-09-10' },
+  { id:'zhangxinyu', name:'王杰', dept:'兴趣小组', role:'vice', phone:'13800000002', grade:'演示班级', joinDate:'2022-09-10' },
+  { id:'vice2', name:'王娟', dept:'主席团', role:'vice', phone:'13800000003', grade:'2022级', joinDate:'2022-09-10' },
 
   // 运营部 14 人
-  { id:'daiyuxi', name:'戴钰熙', dept:'运营部', role:'minister', phone:'13800000011', grade:'425思政1班', joinDate:'2023-09-01' },
-  { id:'wangruyun', name:'王茹芸', dept:'运营部', role:'member', phone:'13800000012', grade:'426音乐学三班', joinDate:'2023-09-01' },
-  { id:'zengwei', name:'曾炜', dept:'运营部', role:'member', phone:'13800000013', grade:'425数应1班', joinDate:'2023-09-01' },
-  { id:'xieting', name:'谢婷', dept:'运营部', role:'member', phone:'13800000014', grade:'426旅教1班', joinDate:'2023-09-01' },
-  { id:'luocaixuan', name:'罗彩轩', dept:'运营部', role:'member', phone:'13800000015', grade:'425环境工程1班', joinDate:'2023-09-01' },
-  { id:'zhangqiqi', name:'张琪琦', dept:'运营部', role:'member', phone:'13800000016', grade:'425儿童康复2班', joinDate:'2023-09-01' },
-  { id:'zhuyuxuan', name:'朱雨璇', dept:'运营部', role:'member', phone:'13800000017', grade:'424财务管理1班', joinDate:'2023-09-01' },
-  { id:'luyanan', name:'陆娅楠', dept:'运营部', role:'member', phone:'13800000018', grade:'426大数据1班', joinDate:'2023-09-01' },
-  { id:'wanfeiyang', name:'万飞扬', dept:'运营部', role:'member', phone:'13800000019', grade:'425软件工程1班', joinDate:'2023-09-01' },
-  { id:'zhusiyi', name:'朱思怡', dept:'运营部', role:'member', phone:'13800000020', grade:'424科学教育1班', joinDate:'2023-09-01' },
-  { id:'huzimeng', name:'胡梓萌', dept:'运营部', role:'member', phone:'13800000021', grade:'424软件工程3班', joinDate:'2023-09-01' },
-  { id:'liuyanwen', name:'刘艳雯', dept:'运营部', role:'member', phone:'13800000022', grade:'424科学教育1班', joinDate:'2023-09-01' },
-  { id:'yun1', name:'运营部成员A', dept:'运营部', role:'member', phone:'13800000023', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'yun2', name:'运营部成员B', dept:'运营部', role:'member', phone:'13800000024', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'daiyuxi', name:'王涛', dept:'运营部', role:'minister', phone:'13800000011', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'wangruyun', name:'王明', dept:'运营部', role:'member', phone:'13800000012', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zengwei', name:'王超', dept:'运营部', role:'member', phone:'13800000013', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xieting', name:'王霞', dept:'运营部', role:'member', phone:'13800000014', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'luocaixuan', name:'王平', dept:'运营部', role:'member', phone:'13800000015', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhangqiqi', name:'王刚', dept:'运营部', role:'member', phone:'13800000016', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhuyuxuan', name:'王华', dept:'运营部', role:'member', phone:'13800000017', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'luyanan', name:'王玉', dept:'运营部', role:'member', phone:'13800000018', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'wanfeiyang', name:'王萍', dept:'运营部', role:'member', phone:'13800000019', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhusiyi', name:'王红', dept:'运营部', role:'member', phone:'13800000020', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'huzimeng', name:'王玲', dept:'运营部', role:'member', phone:'13800000021', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'liuyanwen', name:'王楠', dept:'运营部', role:'member', phone:'13800000022', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yun1', name:'王婷', dept:'运营部', role:'member', phone:'13800000023', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yun2', name:'王浩', dept:'运营部', role:'member', phone:'13800000024', grade:'演示班级', joinDate:'2023-09-01' },
 
   // 财务部 15 人
-  { id:'chenyamei', name:'陈亚梅', dept:'财务部', role:'minister', phone:'13800000031', grade:'424财务管理1班', joinDate:'2023-09-01' },
-  { id:'caiyuechao', name:'蔡月超', dept:'财务部', role:'deputy', phone:'13800000032', grade:'424财务管理2班', joinDate:'2023-09-01' },
-  { id:'wangwen', name:'王文', dept:'财务部', role:'member', phone:'13800000033', grade:'425人工智能4班', joinDate:'2023-09-01' },
-  { id:'xiaowenli', name:'肖雯丽', dept:'财务部', role:'member', phone:'13800000034', grade:'426旅教1班', joinDate:'2023-09-01' },
-  { id:'fanxinyuan', name:'范欣媛', dept:'财务部', role:'member', phone:'13800000035', grade:'426思政班', joinDate:'2023-09-01' },
-  { id:'suimingyue', name:'眭明悦', dept:'财务部', role:'member', phone:'13800000036', grade:'426新能源4班', joinDate:'2023-09-01' },
-  { id:'zhangqilong', name:'张其龙', dept:'财务部', role:'member', phone:'13800000037', grade:'425光电5班', joinDate:'2023-09-01' },
-  { id:'yangzhengzheng', name:'杨正正', dept:'财务部', role:'member', phone:'13800000038', grade:'425财管中英2班', joinDate:'2023-09-01' },
-  { id:'xuhanwen', name:'徐涵文', dept:'财务部', role:'member', phone:'13800000039', grade:'426环境设计', joinDate:'2023-09-01' },
-  { id:'xuezhengcai', name:'薛正财', dept:'财务部', role:'member', phone:'13800000040', grade:'425人工智能2班', joinDate:'2023-09-01' },
-  { id:'liujiayuan', name:'刘佳媛', dept:'财务部', role:'member', phone:'13800000041', grade:'424财务管理2班', joinDate:'2023-09-01' },
-  { id:'huangjiamin', name:'黄家旻', dept:'财务部', role:'member', phone:'13800000042', grade:'424软工2班', joinDate:'2023-09-01' },
-  { id:'xuyafang', name:'许雅芳', dept:'财务部', role:'member', phone:'13800000043', grade:'425财管2班', joinDate:'2023-09-01' },
-  { id:'fin1', name:'财务部成员C', dept:'财务部', role:'member', phone:'13800000044', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'fin2', name:'财务部成员D', dept:'财务部', role:'member', phone:'13800000045', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'chenyamei', name:'王宇', dept:'财务部', role:'minister', phone:'13800000031', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'caiyuechao', name:'王欣', dept:'财务部', role:'deputy', phone:'13800000032', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'wangwen', name:'王怡', dept:'财务部', role:'member', phone:'13800000033', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xiaowenli', name:'王子轩', dept:'财务部', role:'member', phone:'13800000034', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'fanxinyuan', name:'王晨', dept:'财务部', role:'member', phone:'13800000035', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'suimingyue', name:'王琪', dept:'财务部', role:'member', phone:'13800000036', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhangqilong', name:'王琳', dept:'财务部', role:'member', phone:'13800000037', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yangzhengzheng', name:'王雪', dept:'财务部', role:'member', phone:'13800000038', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xuhanwen', name:'王雯', dept:'财务部', role:'member', phone:'13800000039', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xuezhengcai', name:'王悦', dept:'财务部', role:'member', phone:'13800000040', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'liujiayuan', name:'王然', dept:'财务部', role:'member', phone:'13800000041', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'huangjiamin', name:'王浩宇', dept:'财务部', role:'member', phone:'13800000042', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xuyafang', name:'王昊', dept:'财务部', role:'member', phone:'13800000043', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'fin1', name:'王哲', dept:'财务部', role:'member', phone:'13800000044', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'fin2', name:'王梓', dept:'财务部', role:'member', phone:'13800000045', grade:'演示班级', joinDate:'2023-09-01' },
 
   // 人资部 17 人
-  { id:'liushutong', name:'刘姝彤', dept:'人资部', role:'minister', phone:'13800000051', grade:'425思政1班', joinDate:'2023-09-01' },
-  { id:'lisiyu', name:'李思雨', dept:'人资部', role:'member', phone:'13800000052', grade:'425人资1班', joinDate:'2023-09-01' },
-  { id:'lingdehui', name:'凌德辉', dept:'人资部', role:'member', phone:'13800000053', grade:'425数应1班', joinDate:'2023-09-01' },
-  { id:'zhengjiahui', name:'郑佳慧', dept:'人资部', role:'member', phone:'13800000054', grade:'425数应1班', joinDate:'2023-09-01' },
-  { id:'wangyuru', name:'王玉茹', dept:'人资部', role:'member', phone:'13800000055', grade:'426人资1班', joinDate:'2023-09-01' },
-  { id:'xiaojingyu', name:'肖静雨', dept:'人资部', role:'member', phone:'13800000056', grade:'426人资1班', joinDate:'2023-09-01' },
-  { id:'yangrui', name:'杨瑞', dept:'人资部', role:'member', phone:'13800000057', grade:'425思政1班', joinDate:'2023-09-01' },
-  { id:'yangsian', name:'杨思安', dept:'人资部', role:'member', phone:'13800000058', grade:'425思政1班', joinDate:'2023-09-01' },
-  { id:'jiangyifei', name:'江忆菲', dept:'人资部', role:'member', phone:'13800000059', grade:'425财管1班', joinDate:'2023-09-01' },
-  { id:'huziyi', name:'胡子怡', dept:'人资部', role:'member', phone:'13800000060', grade:'426思政班', joinDate:'2023-09-01' },
-  { id:'xiongmeiyan', name:'熊美燕', dept:'人资部', role:'member', phone:'13800000061', grade:'425人工智能2班', joinDate:'2023-09-01' },
-  { id:'xiejuan', name:'谢娟', dept:'人资部', role:'member', phone:'13800000062', grade:'425人工智能2班', joinDate:'2023-09-01' },
-  { id:'hr1', name:'人资部成员E', dept:'人资部', role:'member', phone:'13800000063', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'hr2', name:'人资部成员F', dept:'人资部', role:'member', phone:'13800000064', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'hr3', name:'人资部成员G', dept:'人资部', role:'member', phone:'13800000065', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'hr4', name:'人资部成员H', dept:'人资部', role:'member', phone:'13800000066', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'hr5', name:'人资部成员I', dept:'人资部', role:'member', phone:'13800000067', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'liushutong', name:'王涵', dept:'人资部', role:'minister', phone:'13800000051', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'lisiyu', name:'王雨', dept:'人资部', role:'member', phone:'13800000052', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'lingdehui', name:'王嘉', dept:'人资部', role:'member', phone:'13800000053', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhengjiahui', name:'王思', dept:'人资部', role:'member', phone:'13800000054', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'wangyuru', name:'王佳', dept:'人资部', role:'member', phone:'13800000055', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xiaojingyu', name:'王梦', dept:'人资部', role:'member', phone:'13800000056', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yangrui', name:'王茹', dept:'人资部', role:'member', phone:'13800000057', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yangsian', name:'王彤', dept:'人资部', role:'member', phone:'13800000058', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'jiangyifei', name:'王一诺', dept:'人资部', role:'member', phone:'13800000059', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'huziyi', name:'王梓涵', dept:'人资部', role:'member', phone:'13800000060', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xiongmeiyan', name:'王欣怡', dept:'人资部', role:'member', phone:'13800000061', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xiejuan', name:'王子墨', dept:'人资部', role:'member', phone:'13800000062', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hr1', name:'王安然', dept:'人资部', role:'member', phone:'13800000063', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hr2', name:'王沐宸', dept:'人资部', role:'member', phone:'13800000064', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hr3', name:'王若汐', dept:'人资部', role:'member', phone:'13800000065', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hr4', name:'王艺涵', dept:'人资部', role:'member', phone:'13800000066', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hr5', name:'王书瑶', dept:'人资部', role:'member', phone:'13800000067', grade:'演示班级', joinDate:'2023-09-01' },
 
   // 品宣部 16 人
-  { id:'lihuiyao', name:'李慧瑶', dept:'品宣部', role:'minister', phone:'13800000071', grade:'424环境工程2班', joinDate:'2023-09-01' },
-  { id:'liangqiyuan', name:'梁琪媛', dept:'品宣部', role:'deputy', phone:'13800000072', grade:'424视觉传达设计二班', joinDate:'2023-09-01' },
-  { id:'chensiyu', name:'陈思语', dept:'品宣部', role:'member', phone:'13800000073', grade:'425网媒三班', joinDate:'2023-09-01' },
-  { id:'heyuweng', name:'何雨雯', dept:'品宣部', role:'member', phone:'13800000074', grade:'425网媒4班', joinDate:'2023-09-01' },
-  { id:'luchunyan', name:'陆春艳', dept:'品宣部', role:'member', phone:'13800000075', grade:'426环境工程1班', joinDate:'2023-09-01' },
-  { id:'zhanding', name:'詹定', dept:'品宣部', role:'member', phone:'13800000076', grade:'425大数据中英一班', joinDate:'2023-09-01' },
-  { id:'zhangmeiting', name:'张美婷', dept:'品宣部', role:'member', phone:'13800000077', grade:'425汉语言文学4班', joinDate:'2023-09-01' },
-  { id:'yujinghui', name:'余景徽', dept:'品宣部', role:'member', phone:'13800000078', grade:'426汉语言文学三班', joinDate:'2023-09-01' },
-  { id:'wangshiyu', name:'王诗语', dept:'品宣部', role:'member', phone:'13800000079', grade:'426环境设计', joinDate:'2023-09-01' },
-  { id:'zhangtingting', name:'张婷婷', dept:'品宣部', role:'member', phone:'13800000080', grade:'425数应1班', joinDate:'2023-09-01' },
-  { id:'lingxueling', name:'零雪灵', dept:'品宣部', role:'member', phone:'13800000081', grade:'426环境工程1班', joinDate:'2023-09-01' },
-  { id:'pr1', name:'品宣部成员J', dept:'品宣部', role:'member', phone:'13800000082', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'pr2', name:'品宣部成员K', dept:'品宣部', role:'member', phone:'13800000083', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'pr3', name:'品宣部成员L', dept:'品宣部', role:'member', phone:'13800000084', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'pr4', name:'品宣部成员M', dept:'品宣部', role:'member', phone:'13800000085', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'pr5', name:'品宣部成员N', dept:'品宣部', role:'member', phone:'13800000086', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'lihuiyao', name:'王清扬', dept:'品宣部', role:'minister', phone:'13800000071', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'liangqiyuan', name:'王怀瑾', dept:'品宣部', role:'deputy', phone:'13800000072', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'chensiyu', name:'王望舒', dept:'品宣部', role:'member', phone:'13800000073', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'heyuweng', name:'王景行', dept:'品宣部', role:'member', phone:'13800000074', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'luchunyan', name:'王维桢', dept:'品宣部', role:'member', phone:'13800000075', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhanding', name:'王斯年', dept:'品宣部', role:'member', phone:'13800000076', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhangmeiting', name:'王松月', dept:'品宣部', role:'member', phone:'13800000077', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yujinghui', name:'王既白', dept:'品宣部', role:'member', phone:'13800000078', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'wangshiyu', name:'王清如', dept:'品宣部', role:'member', phone:'13800000079', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhangtingting', name:'王语桐', dept:'品宣部', role:'member', phone:'13800000080', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'lingxueling', name:'王南絮', dept:'品宣部', role:'member', phone:'13800000081', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pr1', name:'王砚秋', dept:'品宣部', role:'member', phone:'13800000082', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pr2', name:'王听澜', dept:'品宣部', role:'member', phone:'13800000083', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pr3', name:'王叙白', dept:'品宣部', role:'member', phone:'13800000084', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pr4', name:'王知夏', dept:'品宣部', role:'member', phone:'13800000085', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pr5', name:'王念安', dept:'品宣部', role:'member', phone:'13800000086', grade:'演示班级', joinDate:'2023-09-01' },
 
   // 信息化部 10 人
-  { id:'wangjunyu', name:'王俊宇', dept:'信息化部', role:'minister', phone:'13800000091', grade:'425软工1班', joinDate:'2023-09-01' },
-  { id:'xiexiqian', name:'谢西茜', dept:'信息化部', role:'member', phone:'13800000092', grade:'426旅教1班', joinDate:'2023-09-01' },
-  { id:'wuyuting', name:'邬宇婷', dept:'信息化部', role:'member', phone:'13800000093', grade:'426财务管理2班', joinDate:'2023-09-01' },
-  { id:'jiangwenhao', name:'江文昊', dept:'信息化部', role:'member', phone:'13800000094', grade:'426人工智能2班', joinDate:'2023-09-01' },
-  { id:'qin Xinting', name:'覃馨婷', dept:'信息化部', role:'member', phone:'13800000095', grade:'426人工智能3班', joinDate:'2023-09-01' },
-  { id:'yulongfu', name:'于龙富', dept:'信息化部', role:'member', phone:'13800000096', grade:'426光电3班', joinDate:'2023-09-01' },
-  { id:'zhouxinyi', name:'周欣怡', dept:'信息化部', role:'member', phone:'13800000097', grade:'425软件工程1班', joinDate:'2023-09-01' },
-  { id:'yanghong', name:'杨洪', dept:'信息化部', role:'member', phone:'13800000098', grade:'426软件工程2班', joinDate:'2023-09-01' },
-  { id:'yangtianrui', name:'杨天睿', dept:'信息化部', role:'member', phone:'13800000099', grade:'425大数据1班', joinDate:'2023-09-01' },
-  { id:'zhanghuimin', name:'张慧敏', dept:'信息化部', role:'member', phone:'13800000100', grade:'425大数据1班', joinDate:'2023-09-01' },
+  { id:'wangjunyu', name:'李伟', dept:'信息化部', role:'minister', phone:'13800000091', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xiexiqian', name:'李芳', dept:'信息化部', role:'member', phone:'13800000092', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'wuyuting', name:'李娜', dept:'信息化部', role:'member', phone:'13800000093', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'jiangwenhao', name:'李敏', dept:'信息化部', role:'member', phone:'13800000094', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'qin Xinting', name:'李静', dept:'信息化部', role:'member', phone:'13800000095', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yulongfu', name:'李丽', dept:'信息化部', role:'member', phone:'13800000096', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhouxinyi', name:'李强', dept:'信息化部', role:'member', phone:'13800000097', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yanghong', name:'李磊', dept:'信息化部', role:'member', phone:'13800000098', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'yangtianrui', name:'李军', dept:'信息化部', role:'member', phone:'13800000099', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhanghuimin', name:'李洋', dept:'信息化部', role:'member', phone:'13800000100', grade:'演示班级', joinDate:'2023-09-01' },
 
   // 市场部 12 人
-  { id:'niejiajun', name:'聂嘉俊', dept:'市场部', role:'minister', phone:'13800000101', grade:'424人资1班', joinDate:'2023-09-01' },
-  { id:'lijiangsheng', name:'李江胜', dept:'市场部', role:'member', phone:'13800000102', grade:'426人工智能2班', joinDate:'2023-09-01' },
-  { id:'lijinxuan', name:'李锦轩', dept:'市场部', role:'member', phone:'13800000103', grade:'426资源环境2班', joinDate:'2023-09-01' },
-  { id:'modongmei', name:'莫冬梅', dept:'市场部', role:'member', phone:'13800000104', grade:'425学前1班', joinDate:'2023-09-01' },
-  { id:'ruanlina', name:'阮丽娜', dept:'市场部', role:'member', phone:'13800000105', grade:'426财务管理2班', joinDate:'2023-09-01' },
-  { id:'dengwenxuan', name:'邓文轩', dept:'市场部', role:'member', phone:'13800000106', grade:'426大数据2班', joinDate:'2023-09-01' },
-  { id:'pengpiao', name:'彭飘', dept:'市场部', role:'member', phone:'13800000107', grade:'426新能源4班', joinDate:'2023-09-01' },
-  { id:'zhongtianxiang', name:'钟天翔', dept:'市场部', role:'member', phone:'13800000108', grade:'425大数据中英1班', joinDate:'2023-09-01' },
-  { id:'hejiatong', name:'和家同', dept:'市场部', role:'member', phone:'13800000109', grade:'426思政班', joinDate:'2023-09-01' },
-  { id:'raohanzhi', name:'饶涵芝', dept:'市场部', role:'member', phone:'13800000110', grade:'425软工一班', joinDate:'2023-09-01' },
-  { id:'shengli', name:'盛莉', dept:'市场部', role:'member', phone:'13800000111', grade:'424商务英语2班', joinDate:'2023-09-01' },
-  { id:'mkt1', name:'市场部成员O', dept:'市场部', role:'member', phone:'13800000112', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'niejiajun', name:'李勇', dept:'市场部', role:'minister', phone:'13800000101', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'lijiangsheng', name:'李艳', dept:'市场部', role:'member', phone:'13800000102', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'lijinxuan', name:'李杰', dept:'市场部', role:'member', phone:'13800000103', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'modongmei', name:'李娟', dept:'市场部', role:'member', phone:'13800000104', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'ruanlina', name:'李涛', dept:'市场部', role:'member', phone:'13800000105', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'dengwenxuan', name:'胡一鸣', dept:'市场部', role:'member', phone:'13800000106', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'pengpiao', name:'李超', dept:'市场部', role:'member', phone:'13800000107', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhongtianxiang', name:'李霞', dept:'市场部', role:'member', phone:'13800000108', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'hejiatong', name:'李平', dept:'市场部', role:'member', phone:'13800000109', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'raohanzhi', name:'李刚', dept:'市场部', role:'member', phone:'13800000110', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'shengli', name:'李华', dept:'市场部', role:'member', phone:'13800000111', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'mkt1', name:'李玉', dept:'市场部', role:'member', phone:'13800000112', grade:'演示班级', joinDate:'2023-09-01' },
 
   // 兴趣小组 20 人
-  { id:'yakeqin', name:'晏可秦', dept:'兴趣小组', role:'league', phone:'13800000121', grade:'424汉语言文学4班', joinDate:'2023-09-01' },
-  { id:'xuwenfei', name:'徐雯菲', dept:'兴趣小组', role:'member', phone:'13800000122', grade:'426汉语言文学2班', joinDate:'2023-09-01' },
-  { id:'liling', name:'李玲', dept:'兴趣小组', role:'member', phone:'13800000123', grade:'425环境工程1班', joinDate:'2023-09-01' },
-  { id:'zhangmin', name:'张敏', dept:'兴趣小组', role:'member', phone:'13800000124', grade:'426数应2班', joinDate:'2023-09-01' },
-  { id:'huangshuhang', name:'黄书航', dept:'兴趣小组', role:'member', phone:'13800000125', grade:'426儿康2班', joinDate:'2023-09-01' },
-  { id:'liubingyan', name:'刘冰雁', dept:'兴趣小组', role:'member', phone:'13800000126', grade:'426生态学2班', joinDate:'2023-09-01' },
-  { id:'liujijie', name:'刘霁颉', dept:'兴趣小组', role:'member', phone:'13800000127', grade:'426生态学2班', joinDate:'2023-09-01' },
-  { id:'huangmengling', name:'黄梦玲', dept:'兴趣小组', role:'member', phone:'13800000128', grade:'426小学教育1班', joinDate:'2023-09-01' },
-  { id:'liaoxinyi', name:'廖心怡', dept:'兴趣小组', role:'member', phone:'13800000129', grade:'426数应2班', joinDate:'2023-09-01' },
-  { id:'zhangzuwen', name:'张祖文', dept:'兴趣小组', role:'member', phone:'13800000130', grade:'425环境工程2班', joinDate:'2023-09-01' },
-  { id:'zhang-sichen', name:'张思晨', dept:'兴趣小组', role:'member', phone:'13800000131', grade:'425光电5班', joinDate:'2023-09-01' },
-  { id:'wanminghao', name:'万明昊', dept:'兴趣小组', role:'member', phone:'13800000132', grade:'425人工智能4班', joinDate:'2023-09-01' },
-  { id:'jiangjiating', name:'姜家听', dept:'兴趣小组', role:'member', phone:'13800000133', grade:'425软件工程1班', joinDate:'2023-09-01' },
-  { id:'huangziying', name:'黄子英', dept:'兴趣小组', role:'member', phone:'13800000134', grade:'425财务管理1班', joinDate:'2023-09-01' },
-  { id:'jiangzhi', name:'江芝', dept:'兴趣小组', role:'member', phone:'13800000135', grade:'425生态学1班', joinDate:'2023-09-01' },
-  { id:'liwenqing', name:'李雯清', dept:'兴趣小组', role:'member', phone:'13800000136', grade:'425人力资源1班', joinDate:'2023-09-01' },
-  { id:'huyaoyao', name:'胡瑶瑶', dept:'兴趣小组', role:'member', phone:'13800000137', grade:'424科学教育一班', joinDate:'2023-09-01' },
-  { id:'grp1', name:'兴趣小组成员P', dept:'兴趣小组', role:'member', phone:'13800000138', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'grp2', name:'兴趣小组成员Q', dept:'兴趣小组', role:'member', phone:'13800000139', grade:'演示班级', joinDate:'2023-09-01' },
-  { id:'grp3', name:'兴趣小组成员R', dept:'兴趣小组', role:'member', phone:'13800000140', grade:'演示班级', joinDate:'2023-09-01' }
+  { id:'yakeqin', name:'李萍', dept:'兴趣小组', role:'league', phone:'13800000121', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'xuwenfei', name:'李红', dept:'兴趣小组', role:'member', phone:'13800000122', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'liling', name:'徐静怡', dept:'兴趣小组', role:'member', phone:'13800000123', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhangmin', name:'李楠', dept:'兴趣小组', role:'member', phone:'13800000124', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'huangshuhang', name:'李婷', dept:'兴趣小组', role:'member', phone:'13800000125', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'liubingyan', name:'李浩', dept:'兴趣小组', role:'member', phone:'13800000126', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'liujijie', name:'李宇', dept:'兴趣小组', role:'member', phone:'13800000127', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'huangmengling', name:'李欣', dept:'兴趣小组', role:'member', phone:'13800000128', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'liaoxinyi', name:'李怡', dept:'兴趣小组', role:'member', phone:'13800000129', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhangzuwen', name:'李子轩', dept:'兴趣小组', role:'member', phone:'13800000130', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'zhang-sichen', name:'李晨', dept:'兴趣小组', role:'member', phone:'13800000131', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'wanminghao', name:'李琪', dept:'兴趣小组', role:'member', phone:'13800000132', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'jiangjiating', name:'李琳', dept:'兴趣小组', role:'member', phone:'13800000133', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'huangziying', name:'李雪', dept:'兴趣小组', role:'member', phone:'13800000134', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'jiangzhi', name:'李雯', dept:'兴趣小组', role:'member', phone:'13800000135', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'liwenqing', name:'李悦', dept:'兴趣小组', role:'member', phone:'13800000136', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'huyaoyao', name:'李然', dept:'兴趣小组', role:'member', phone:'13800000137', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'grp1', name:'李浩宇', dept:'兴趣小组', role:'member', phone:'13800000138', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'grp2', name:'李昊', dept:'兴趣小组', role:'member', phone:'13800000139', grade:'演示班级', joinDate:'2023-09-01' },
+  { id:'grp3', name:'李哲', dept:'兴趣小组', role:'member', phone:'13800000140', grade:'演示班级', joinDate:'2023-09-01' }
 ];
 
 const DATA_NOTICES = [
-  { id:1, title:'3 创赛 · 豫践书咖项目立项及分工通知', dept:'主席团', time:'2026-10-15 10:00', author:'杨梦琳', content:'项目由杨梦琳、刘姝彤担任负责人，指导老师为创新创业学院院长毛永刚。请项目组成员本周五前提交备赛分工表。', readBy:['admin'] },
-  { id:2, title:'豫践书咖项目推进协调会', dept:'主席团', time:'2026-10-18 14:30', author:'毛永刚', content:'请杨梦琳、刘姝彤及项目组成员参会，沟通 3 创赛书咖项目的备赛进度与分工。', readBy:['admin','chair1'] },
-  { id:3, title:'中心管理系统项目实施启动通知', dept:'信息化部', time:'2026-11-01 09:00', author:'王俊宇', content:'管理系统项目由王俊宇牵头，信息化部负责原型开发、功能迭代与内部试用，请相关成员按排期推进。', readBy:[] }
+  { id:1, title:'3 创赛 · 豫践书咖项目立项及分工通知', dept:'主席团', time:'2026-10-15 10:00', author:'谢婉婷', content:'项目由谢婉婷、郑雨欣担任负责人，指导老师为创新创业学院院长何建华。请项目组成员本周五前提交备赛分工表。', readBy:['admin'] },
+  { id:2, title:'豫践书咖项目推进协调会', dept:'主席团', time:'2026-10-18 14:30', author:'何建华', content:'请谢婉婷、郑雨欣及项目组成员参会，沟通 3 创赛书咖项目的备赛进度与分工。', readBy:['admin','chair1'] },
+  { id:3, title:'中心管理系统项目实施启动通知', dept:'信息化部', time:'2026-11-01 09:00', author:'高俊杰', content:'管理系统项目由高俊杰牵头，信息化部负责原型开发、功能迭代与内部试用，请相关成员按排期推进。', readBy:[] }
 ];
 
 const DATA_ACTIVITIES = [
-  { id:1, name:'3创赛 · 豫践书咖项目', date:'2026-10-15', dept:'人资部', summary:'项目负责人：杨梦琳（中心主席）、刘姝彤；指导老师：创新创业学院院长毛永刚，项目按计划推进中。', joiners:'杨梦琳、刘姝彤及项目组全体成员' },
-  { id:2, name:'AIGC 项目开展', date:'2026-10-22', dept:'兴趣小组', summary:'AIGC 方向项目启动，组织成员开展技术研讨、方案梳理与落地推进。', joiners:'兴趣小组全体参与成员' },
-  { id:3, name:'创新创业中心管理系统项目实施', date:'2026-11-01', dept:'信息化部', summary:'项目负责人：王俊宇，完成系统原型开发、功能迭代与内部测试。', joiners:'王俊宇、信息化部全体成员' }
+  { id:1, name:'李梓', date:'2026-10-15', dept:'人资部', summary:'项目负责人：谢婉婷（中心主席）、郑雨欣；指导老师：创新创业学院院长何建华，项目按计划推进中。', joiners:'谢婉婷、郑雨欣及项目组全体成员' },
+  { id:2, name:'李涵', date:'2026-10-22', dept:'兴趣小组', summary:'AIGC 方向项目启动，组织成员开展技术研讨、方案梳理与落地推进。', joiners:'兴趣小组全体参与成员' },
+  { id:3, name:'李雨', date:'2026-11-01', dept:'信息化部', summary:'项目负责人：高俊杰，完成系统原型开发、功能迭代与内部测试。', joiners:'高俊杰、信息化部全体成员' }
 ];
 
 const DATA_TASKS = [
-  { id:1, title:'推进豫践书咖项目备赛材料', ownerId:'liushutong', ownerName:'刘姝彤', dept:'人资部', due:'11-10', status:'进行中', content:'配合主席杨梦琳整理 3 创赛书咖项目的商业计划书与现场展示材料。' },
-  { id:2, title:'AIGC 项目方案落地', ownerId:'yakeqin', ownerName:'晏可秦', dept:'兴趣小组', due:'11-08', status:'进行中', content:'梳理 AIGC 项目方向，完成成员分工与阶段性方案输出。' },
-  { id:3, title:'中心管理系统开发与测试', ownerId:'wangjunyu', ownerName:'王俊宇', dept:'信息化部', due:'11-15', status:'未开始', content:'推进管理系统原型开发、功能联调与内部试用反馈收集。' }
+  { id:1, title:'推进豫践书咖项目备赛材料', ownerId:'liushutong', ownerName:'郑雨欣', dept:'人资部', due:'11-10', status:'进行中', content:'配合主席谢婉婷整理 3 创赛书咖项目的商业计划书与现场展示材料。' },
+  { id:2, title:'AIGC 项目方案落地', ownerId:'yakeqin', ownerName:'许志远', dept:'兴趣小组', due:'11-08', status:'进行中', content:'梳理 AIGC 项目方向，完成成员分工与阶段性方案输出。' },
+  { id:3, title:'中心管理系统开发与测试', ownerId:'wangjunyu', ownerName:'高俊杰', dept:'信息化部', due:'11-15', status:'未开始', content:'推进管理系统原型开发、功能联调与内部试用反馈收集。' }
 ];
 
 const DATA_DUTIES = [
-  { id:1, memberId:'wangjunyu', memberName:'王俊宇', date:'2023-11-06', time:'14:00-16:00', place:'大活 302', status:'已出勤' },
-  { id:2, memberId:'xiexiqian', memberName:'谢西茜', date:'2023-11-08', time:'16:00-18:00', place:'大活 305', status:'待签到' },
-  { id:3, memberId:'admin', memberName:'毛永刚', date:'2026-11-10', time:'10:00-12:00', place:'办公室', status:'待签到' }
+  { id:1, memberId:'wangjunyu', memberName:'高俊杰', date:'2023-11-06', time:'14:00-16:00', place:'大活 302', status:'已出勤' },
+  { id:2, memberId:'xiexiqian', memberName:'郭梦瑶', date:'2023-11-08', time:'16:00-18:00', place:'大活 305', status:'待签到' },
+  { id:3, memberId:'admin', memberName:'何建华', date:'2026-11-10', time:'10:00-12:00', place:'办公室', status:'待签到' }
 ];
 
 const DATA_FINANCES = [
-  { id:1, date:'2026-10-16', type:'支出', amount:120.00, purpose:'豫践书咖项目物料制作', handler:'陈亚梅', note:'已开具发票' },
-  { id:2, date:'2026-10-08', type:'收入', amount:2000.00, purpose:'学院下拨项目活动经费', handler:'张馨予', note:'已入账' },
-  { id:3, date:'2026-11-02', type:'报销', amount:85.50, purpose:'AIGC 项目研讨耗材', handler:'杨梦琳', note:'待审批' }
+  { id:1, date:'2026-10-16', type:'支出', amount:120.00, purpose:'豫践书咖项目物料制作', handler:'赵思琪', note:'已开具发票' },
+  { id:2, date:'2026-10-08', type:'收入', amount:2000.00, purpose:'学院下拨项目活动经费', handler:'唐嘉怡', note:'已入账' },
+  { id:3, date:'2026-11-02', type:'报销', amount:85.50, purpose:'AIGC 项目研讨耗材', handler:'谢婉婷', note:'待审批' }
 ];
 
 // 新增模块初始假数据
 const DATA_PU = [
-  { id:1, ownerId:'chair1', ownerName:'杨梦琳', name:'3 创赛 · 豫践书咖项目', category:'学科竞赛', date:'2026-10-15', credit:2.0, status:'已通过' },
-  { id:2, ownerId:'liushutong', ownerName:'刘姝彤', name:'3 创赛 · 豫践书咖项目', category:'学科竞赛', date:'2026-10-15', credit:2.0, status:'已通过' },
-  { id:3, ownerId:'wangjunyu', ownerName:'王俊宇', name:'创新创业中心管理系统项目实施', category:'技能培训', date:'2026-11-01', credit:1.5, status:'待审核' },
-  { id:4, ownerId:'yakeqin', ownerName:'晏可秦', name:'AIGC 项目开展', category:'社会实践', date:'2026-10-22', credit:1.0, status:'已通过' }
+  { id:1, ownerId:'chair1', ownerName:'谢婉婷', name:'李嘉', category:'学科竞赛', date:'2026-10-15', credit:2.0, status:'已通过' },
+  { id:2, ownerId:'liushutong', ownerName:'郑雨欣', name:'李嘉', category:'学科竞赛', date:'2026-10-15', credit:2.0, status:'已通过' },
+  { id:3, ownerId:'wangjunyu', ownerName:'高俊杰', name:'李雨', category:'技能培训', date:'2026-11-01', credit:1.5, status:'待审核' },
+  { id:4, ownerId:'yakeqin', ownerName:'许志远', name:'李涵', category:'社会实践', date:'2026-10-22', credit:1.0, status:'已通过' }
 ];
 
 const DATA_MAILS = [
-  { id:1, toId:'xiexiqian', fromId:'admin', fromName:'毛永刚', toName:'谢西茜', subject:'提交本月项目进展材料', type:'通知', time:'2026-11-05 09:20', body:'请于本周五前把管理系统项目的阶段进展材料发到我的邮箱。' },
-  { id:2, toId:'admin', fromId:'lihuiyao', fromName:'李慧瑶', toName:'毛永刚', subject:'活动宣传素材汇总', type:'事务', time:'2026-11-04 16:10', body:'附件为近期项目宣传素材汇总，请查收。' }
+  { id:1, toId:'xiexiqian', fromId:'admin', fromName:'何建华', toName:'郭梦瑶', subject:'提交本月项目进展材料', type:'通知', time:'2026-11-05 09:20', body:'请于本周五前把管理系统项目的阶段进展材料发到我的邮箱。' },
+  { id:2, toId:'admin', fromId:'lihuiyao', fromName:'孙语桐', toName:'何建华', subject:'活动宣传素材汇总', type:'事务', time:'2026-11-04 16:10', body:'附件为近期项目宣传素材汇总，请查收。' }
 ];
 
 const DATA_MEMOS = [
@@ -1008,7 +1008,7 @@ createApp({
       if (r === 'teacher') return MENUS;
       if (r === 'chair' || r === 'vice') return MENUS.filter(m => m.key !== 'permission');
       if (r === 'minister' || r === 'deputy') return MENUS.filter(m => !['stats','permission'].includes(m.key));
-      // 团支书（晏可秦）：按部长级权限，不含数据总览与权限后台
+      // 团支书（许志远）：按部长级权限，不含数据总览与权限后台
       if (r === 'league') return MENUS.filter(m => !['stats','permission'].includes(m.key));
       if (r === 'member') return MENUS.filter(m => ['dashboard','profile','notice','activity','task','aiassist','mailmsg','pucredit','memo'].includes(m.key));
       return [];
@@ -1285,3 +1285,6 @@ createApp({
 </script>
 </body>
 </html>
+
+
+
